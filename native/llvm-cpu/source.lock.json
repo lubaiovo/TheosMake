@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "upstreamCommit": "d2c98bfaf312d5301b91854992ccf64e9fbb3a0d",
+  "archiveURL": "https://codeload.github.com/L1ghtmann/llvm-project/tar.gz/d2c98bfaf312d5301b91854992ccf64e9fbb3a0d",
+  "archiveSHA256": "FA0C18481ECCD9D7A5E27B6A2BF428A1FD7175F88F7F23980FE2676637F3135D",
+  "originalScalarEvolutionSHA256": "7042BC8A5DB05B8205EA019C8B0816729DFA41CF9BDE77DC0B4F097EA1AFDD93",
+  "patchedScalarEvolutionSHA256": "05BAC8BF9719B4F381CAC193FC27B4877B029BA564428B580A3E2EB632C80BF6",
+  "productionHeaderSHA256": "68C069380D5174DE3FD88C2E78485E4134289E03C7B8692E7890E4197EA4AC7F",
+  "patch": "Apply-CpuPatch.ps1",
+  "changes": [
+    "llvm/lib/Analysis/ScalarEvolution.cpp: exact private include and two local cache types/parameter types only",
+    "llvm/lib/Analysis/TheosSCEVFlatEqCache.h: new CPU partition storage"
+  ],
+  "default": "cpu",
+  "explicitOffOrUnknown": "native",
+  "gpuHooks": false,
+  "productionObservers": false
+}

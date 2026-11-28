@@ -1,0 +1,22 @@
+--- a/clang/lib/CodeGen/CGExprConstant.cpp
++++ b/clang/lib/CodeGen/CGExprConstant.cpp
+@@ -802,6 +802,19 @@
+       llvm::Constant *VTableAddressPoint =
+           CGM.getCXXABI().getVTableAddressPoint(BaseSubobject(CD, Offset),
+                                                 VTableClass);
++      // Constant-initialized polymorphic objects need the same vptr signing
++      // schema as constructor stores and virtual-call loads. Otherwise a raw
++      // vptr is later authenticated as a data-key pointer on arm64e.
++      if (auto &Schema = CGM.getCodeGenOpts().PointerAuth.CXXVTablePointers) {
++        // This fixed compiler's Darwin vtable schema has no storage-address
++        // discrimination. Refuse constant emission for any future schema that
++        // needs it, allowing the existing dynamic initialization path instead.
++        if (Schema.isAddressDiscriminated())
++          return false;
++        VTableAddressPoint = CGM.getConstantSignedPointer(
++            VTableAddressPoint, Schema, /*storageAddress=*/nullptr,
++            GlobalDecl(), QualType());
++      }
+       if (!AppendBytes(Offset, VTableAddressPoint))
+         return false;
+     }

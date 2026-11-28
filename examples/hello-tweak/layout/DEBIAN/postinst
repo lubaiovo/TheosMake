@@ -1,0 +1,3 @@
+#!/bin/sh
+# Package fixture: executed only by the target device package manager.
+exit 0

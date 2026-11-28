@@ -1,0 +1,7 @@
+Package: dev.theosmake.nativehelloapp
+Name: TheosMake Native Application
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Standard application.mk compatibility fixture.
+Maintainer: TheosMake
+Section: Development

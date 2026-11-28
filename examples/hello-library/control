@@ -1,0 +1,7 @@
+Package: dev.theosmake.nativemath
+Name: TheosMake Native C++ Library
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: C++ and libc++ build verification fixture.
+Maintainer: TheosMake
+Section: Development

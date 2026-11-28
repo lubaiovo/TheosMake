@@ -1,0 +1,9 @@
+Package: dev.theosmake.nativehello
+Name: TheosMake Native Hello
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Windows-hosted Theos build verification fixture.
+Maintainer: TheosMake
+Author: TheosMake
+Section: Tweaks
+Depends: mobilesubstrate

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/llvm/llvm-project",
+  "commit": "964c17a1ac3e06c843470dcaf1a14becc2e4d735",
+  "archive": "https://codeload.github.com/llvm/llvm-project/tar.gz/964c17a1ac3e06c843470dcaf1a14becc2e4d735",
+  "archiveSHA256": "7C23C357BD0EC1AD3E24D2DB9966C1BE8DFD1B04C5763A9CE97AECC5E0D37C16",
+  "releaseKind": "development-snapshot",
+  "target": "native Windows x64 LLD Darwin",
+  "iosArm64eABI": "versioned userspace ABI0",
+  "minimumIOS": "14.0",
+  "sourceChanges": "none"
+}

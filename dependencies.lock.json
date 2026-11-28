@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "theos": {
+    "url": "https://github.com/theos/theos.git",
+    "commit": "8167f59de02fd32cf45b16bfcb1330dfa5c9974c",
+    "submodules": "Recorded by the pinned parent Git commit; checked out recursively."
+  },
+  "downloads": [
+    {
+      "name": "gnu-make-source",
+      "file": "make-4.4.1.tar.gz",
+      "url": "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz",
+      "sha256": "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3",
+      "purpose": "Build native UCRT GNU Make with UTF-8 Win32 directory enumeration."
+    },
+    {
+      "name": "go",
+      "file": "go1.27.4.windows-amd64.zip",
+      "url": "https://go.dev/dl/go1.27.4.windows-amd64.zip",
+      "sha256": "178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e",
+      "purpose": "Build-time only; compiles the native helper."
+    },
+    {
+      "name": "native-tools",
+      "file": "w64devkit-x64-2.11.0.7z.exe",
+      "url": "https://github.com/skeeto/w64devkit/releases/download/v2.11.0/w64devkit-x64-2.11.0.7z.exe",
+      "sha256": "54c2bb9962e8a30c8270e34c5efc3d5fee579f53087fa7d435b95fbba2af7b2b",
+      "purpose": "Native GNU Make 4.4.1 and Win32 BusyBox; no MSYS/Cygwin runtime."
+    },
+    {
+      "name": "ios-toolchain",
+      "file": "theos-windows-toolchain-v1.0.0.tar.gz",
+      "url": "https://github.com/Leeksov/theos-windows/releases/download/v1.0.0/theos-windows-toolchain.tar.gz",
+      "sha256": "3a8cdd30d40be84a9e92f70de5ca01f6849cf66f5f2dc31107701c6320f4a397",
+      "purpose": "Windows LLVM/LLD and ldid. MSYS make and placeholder scripts in this archive are discarded."
+    },
+    {
+      "name": "perl",
+      "file": "strawberry-perl.zip",
+      "url": "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip",
+      "sha256": "6a081a811781c30aca51dbc036afd93092af91e3297901f02c17043795a10690",
+      "purpose": "Native Perl and modules for Logos/NIC."
+    }
+  ]
+}

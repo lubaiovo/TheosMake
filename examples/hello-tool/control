@@ -1,0 +1,7 @@
+Package: dev.theosmake.nativetool
+Name: TheosMake Native Tool
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Objective-C executable built on Windows.
+Maintainer: TheosMake
+Section: Utilities

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/theos/lib.git",
+  "commit": "6f2af307568e6b8c52181d26314b0cd69ffaf188",
+  "theosCommit": "8167f59de02fd32cf45b16bfcb1330dfa5c9974c",
+  "inputs": [
+    {
+      "file": "CydiaSubstrate-rootful.upstream.tbd",
+      "upstreamPath": "CydiaSubstrate.framework/CydiaSubstrate.tbd",
+      "gitBlob": "d2e55aba32db86baf35785d11092182caffd8de2",
+      "sha256": "5D2267F663AD55000A7FA94CBDB959F0AA1F44C0F3C5F674E86D3C838FA713E1",
+      "installName": "/Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate"
+    },
+    {
+      "file": "CydiaSubstrate-rootless.upstream.tbd",
+      "upstreamPath": "iphone/rootless/CydiaSubstrate.framework/CydiaSubstrate.tbd",
+      "gitBlob": "67e0fac2e8dd86711eb947fe4007404660ef42c3",
+      "sha256": "A755ABC1685F8C740B09CC8B4C9C9A607246BB306F6AC4D625A34DEB5D01D3A4",
+      "installName": "@rpath/CydiaSubstrate.framework/CydiaSubstrate"
+    }
+  ],
+  "symbols": [
+    "_MSCloseImage", "_MSDebug", "_MSFindAddress", "_MSFindSymbol",
+    "_MSGetImageByName", "_MSHookClassPair", "_MSHookFunction", "_MSHookMemory",
+    "_MSHookMessageEx", "_MSImageAddress", "_MSMapImage"
+  ],
+  "targets": ["armv7-ios", "armv7s-ios", "arm64-ios", "arm64e-ios"],
+  "purpose": "Translate the pinned upstream link-time declaration to TAPI v4. No hooking implementation or device runtime is included."
+}

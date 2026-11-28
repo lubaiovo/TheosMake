@@ -1,0 +1,7 @@
+Package: dev.theosmake.nativehelloframework
+Name: TheosMake Native Framework
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Standard framework.mk compatibility fixture with a public header.
+Maintainer: TheosMake
+Section: Development

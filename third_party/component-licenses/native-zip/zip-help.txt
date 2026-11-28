@@ -1,0 +1,17 @@
+tugz zip 1.3.0, a subset of Info-ZIP Zip 3.0
+usage: zip [-options] archive[.zip] [path ...] [-x pattern ...]
+  -0..-9  store only, compress faster..better (default 6)
+  -r      recurse into directories
+  -q      quiet: no messages or warnings
+  -X      no extra attributes (times, uid/gid): deterministic output
+  -@      read paths from standard input, one per line
+  -j      junk directory names    -D  no directory entries
+  -S      include hidden and system files
+  -u      update if newer         -f  freshen: update existing only
+  -FS     filesync: update changed and delete missing entries
+  -d      delete entries matching patterns from the archive
+  -x pattern ...  exclude         -i pattern ...  include only
+  -nw     no wildcards            --  end of options
+  -v      version (alone)         -L  license
+ZIPOPT, or else ZIP, may hold options to apply first.
+SOURCE_DATE_EPOCH, if set, clamps times and makes them UTC.

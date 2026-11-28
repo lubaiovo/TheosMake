@@ -1,0 +1,7 @@
+Package: dev.theosmake.nativearchive
+Name: TheosMake Native Static and Dynamic Library
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Standard library.mk both and static linkage compatibility fixture.
+Maintainer: TheosMake
+Section: Development

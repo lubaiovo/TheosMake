@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "sourceCommit": "d2c98bfaf312d5301b91854992ccf64e9fbb3a0d",
+  "relativePath": "clang/lib/CodeGen/CGExprConstant.cpp",
+  "beforeSHA256": "55e1790ea1837bb7f8207852d9d12c2d7bdb6810d50e410fa85d6eaab5e7f707",
+  "afterSHA256": "95b9f88d7580e5a0b08a47a5acfa4d30ae1d50936e72779b80aefeab6b1563fc",
+  "scope": "Constant-initialized C++ vptr signing only; no ScalarEvolution or cache changes",
+  "upstreamReference": "https://github.com/llvm/llvm-project/blob/964c17a1ac3e06c843470dcaf1a14becc2e4d735/clang/lib/CodeGen/CGExprConstant.cpp#L850",
+  "cpuOptimization": {
+    "ScalarEvolution.cpp": "05bac8bf9719b4f381cac193fc27b4877b029ba564428b580a3e2eb632c80bf6",
+    "TheosSCEVFlatEqCache.h": "68c069380d5174de3fd88c2e78485e4134289e03c7b8692e7890e4197ea4ac7f"
+  },
+  "anchor": "      if (!AppendBytes(Offset, VTableAddressPoint))\n        return false;",
+  "replacement": "      // Constant-initialized polymorphic objects need the same vptr signing\n      // schema as constructor stores and virtual-call loads. Otherwise a raw\n      // vptr is later authenticated as a data-key pointer on arm64e.\n      if (auto &Schema = CGM.getCodeGenOpts().PointerAuth.CXXVTablePointers) {\n        // This fixed compiler's Darwin vtable schema has no storage-address\n        // discrimination. Refuse constant emission for any future schema that\n        // needs it, allowing the existing dynamic initialization path instead.\n        if (Schema.isAddressDiscriminated())\n          return false;\n        VTableAddressPoint = CGM.getConstantSignedPointer(\n            VTableAddressPoint, Schema, /*storageAddress=*/nullptr,\n            GlobalDecl(), QualType());\n      }\n      if (!AppendBytes(Offset, VTableAddressPoint))\n        return false;",
+  "builtOrValidated": true,
+  "validation": {
+    "compilerSHA256": "184c7fb73c5ee491ac175e57c9445b5d0b2692a3c9406b4b11dceddecbf34020",
+    "resultsSHA256": "90c6d6340f548868a3f7911b8c0e428b9efd6b7a5cbba535375bc0596e7144be",
+    "testSHA256": "d48983f16b6693e4a4a9724e3447d90bb6a44a05992e26de9b0c324e17fd775b",
+    "constantVptrsPerConfiguration": 8,
+    "objectConfigurations": [
+      "arm64-O0-byte-identical",
+      "arm64-O2-byte-identical",
+      "arm64e-O0-key2",
+      "arm64e-O2-key2"
+    ],
+    "linkedConfigurations": [
+      "arm64e-O0-ios14-format1",
+      "arm64e-O0-ios15-format12",
+      "arm64e-O2-ios14-format1",
+      "arm64e-O2-ios15-format12"
+    ],
+    "finalChainTargetAndAuthInfoChecked": true,
+    "deviceExecution": false
+  }
+}

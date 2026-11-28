@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "upstream": "Theos NIC 2.0, pinned vendor scripts distributed by TheosMake 0.1.2",
+  "files": [
+    {
+      "path": "theos/vendor/nic/bin/nic.pl",
+      "beforeSHA256": "A8E1D9A43C9F48A7D4DA0D58CBEFE355DF932FE6165E723C48D5754F45D62E5C",
+      "afterSHA256": "0533FE4D7ED10D9763C7BFBC8D82A8A5CB8D8924BA4B4FF0D0E7D6D22A4311B9",
+      "changes": [
+        {
+          "label": "Avoid unsupported Win32 passwd imports",
+          "before": "use User::pwent;\nuse POSIX qw(getuid);",
+          "after": "# TheosMake Win32: native Perl has no POSIX passwd database.\nBEGIN {\n\tif ($^O ne \"MSWin32\") {\n\t\trequire User::pwent;\n\t\tUser::pwent->import();\n\t\trequire POSIX;\n\t\tPOSIX->import(qw(getuid));\n\t}\n}"
+        },
+        {
+          "label": "Resolve root and validate options before config or creation",
+          "before": "my @_dirs = File::Spec->splitdir(abs_path($FindBin::Bin));\n$_dirs[$#_dirs]=\"vendor/templates\";\nour $_vendortemplatepath = File::Spec->catdir(@_dirs);\n$_dirs[$#_dirs]=\"templates\";\nour $_templatepath = File::Spec->catdir(@_dirs);\n$_dirs[$#_dirs]=\"mod\";\nmy $_modpath = File::Spec->catdir(@_dirs);\n$#_dirs--;\nmy $_theospath = File::Spec->catdir(@_dirs);\n\n{\n\tmy $_abstheospath = abs_path($_theospath);\n\tmy $_cwd = abs_path(Cwd::getcwd());\n\t$_abstheospath .= '/' if $_abstheospath !~ /\\/$/;\n\t$_cwd .= '/' if $_cwd !~ /\\/$/;\n\texitWithError(\"Cowardly refusing to make a project inside \\$THEOS ($_abstheospath)\") if($_cwd =~ /^$_abstheospath/);\n}\n\nmy %CONFIG = (link_theos => 0);\nloadConfig();\n\nmy $clean_project_name = \"\";\nmy $project_name = \"\";\nmy $package_prefix = $CONFIG{'package_prefix'};\n$package_prefix = \"com.yourcompany\" if !$package_prefix;\nmy $package_name = \"\";\nmy $username = $CONFIG{'username'};\n$username = \"\" if !$username;\n\nmy $template = undef;\nmy $nicfile = undef;\n\nGetopt::Long::Configure(\"bundling\");\n\nGetOptions(\t\"packagename|p=s\" => \\$package_name,\n\t\t\"name|n=s\" => \\$project_name,\n\t\t\"user|u=s\" => \\$username,\n\t\t\"nic=s\" => \\$nicfile,\n\t\t\"template|t=s\" => \\$template);\n\n$project_name = $ARGV[0] if($ARGV[0]);\n\n",
+          "after": "# TheosMake Win32: wrappers execute this vendor script as a new Perl process,\n# so FindBin points at vendor/nic/bin. Resolve the actual Theos root explicitly.\nour $_theospath = resolveTheosRoot();\nour $_vendortemplatepath = File::Spec->catdir($_theospath, \"vendor\", \"templates\");\nour $_templatepath = File::Spec->catdir($_theospath, \"templates\");\nmy $_modpath = File::Spec->catdir($_theospath, \"mod\");\nmy %CONFIG = (link_theos => 0);\nmy $clean_project_name = \"\";\nmy $project_name = \"\";\nmy $package_prefix = \"\";\nmy $package_name = \"\";\nmy $username = \"\";\nmy $template = undef;\nmy $nicfile = undef;\nmy $help = 0;\nmy $list = 0;\nGetopt::Long::Configure(\"bundling\", \"no_auto_abbrev\", \"no_ignore_case\");\nGetOptions(\t\"packagename|p=s\" => \\$package_name,\n\t\t\"name|n=s\" => \\$project_name,\n\t\t\"user|u=s\" => \\$username,\n\t\t\"nic=s\" => \\$nicfile,\n\t\t\"template|t=s\" => \\$template,\n\t\t\"help|h\" => \\$help,\n\t\t\"list|l\" => \\$list)\n\tor exitWithError(\"Invalid arguments. Use --help for usage.\");\nexitWithError(\"Expected at most one positional project name.\") if @ARGV > 1;\nexitWithError(\"Project name was supplied twice.\") if @ARGV && length($project_name);\n$project_name = $ARGV[0] if @ARGV;\nif ($help) { printHelp(); exit 0; }\nif ($list) {\n\tmy @templates = getTemplates();\n\texitWithError(\"No NIC templates found.\") if !@templates;\n\tprint $_->name, $/ for @templates;\n\texit 0;\n}\nexitWithError(\"Choose either --nic or --template.\") if defined($nicfile) && defined($template);\nexitWithError(\"Template name must not be empty.\") if defined($template) && !length($template);\nexitWithError(\"NIC file path must not be empty.\") if defined($nicfile) && !length($nicfile);\nif (length($project_name)) {\n\tmy $clean = cleanProjectName($project_name);\n\texitWithError(\"Project name must contain a usable directory name.\") if $clean eq \"\" || $clean eq \".\" || $clean eq \"..\";\n}\n{\n\tmy $root = abs_path($_theospath);\n\tmy $cwd = abs_path(Cwd::getcwd());\n\tfor ($root, $cwd) { s{\\\\}{/}g; s{/+$}{}; $_ = lc($_) if $^O eq \"MSWin32\"; }\n\texitWithError(\"Cowardly refusing to make a project inside \\$THEOS ($_theospath)\")\n\t\tif $cwd eq $root || index($cwd, $root.\"/\") == 0;\n}\nloadConfig();\n$package_prefix = $CONFIG{'package_prefix'} || \"com.yourcompany\";\n$username = $CONFIG{'username'} || \"\" if !length($username);\n\n"
+        },
+        {
+          "label": "Unknown explicit template never enters interactive fallback",
+          "before": "\tif($template) {\n\t\tmy @matched = grep { $_->name eq $template } @templates;\n\t\t$NIC = $matched[0] if(scalar @matched > 0);\n\t}",
+          "after": "\tif(defined $template) {\n\t\tmy @matched = grep { $_->name eq $template } @templates;\n\t\texitWithError(\"Unknown template '$template'. Use --list to see available templates.\") if !@matched;\n\t\t$NIC = $matched[0];\n\t}"
+        },
+        {
+          "label": "Reject unusable interactive project names",
+          "before": "$clean_project_name = cleanProjectName($project_name);",
+          "after": "$clean_project_name = cleanProjectName($project_name);\nexitWithError(\"Project name must contain a usable directory name.\")\n\tif $clean_project_name eq \"\" || $clean_project_name eq \".\" || $clean_project_name eq \"..\";"
+        },
+        {
+          "label": "Read NIC tar handles as binary on Windows",
+          "before": "open(my $nichandle, \"<\", $nicfile);",
+          "after": "open(my $nichandle, \"<\", $nicfile) or exitWithError(\"Cannot open NIC file '$nicfile': $!\");\n\tbinmode($nichandle);"
+        },
+        {
+          "label": "Skip optional nonexistent template directories",
+          "before": "\tfind({wanted => \\&templateWanted, no_chdir => 1}, $_vendortemplatepath);\n\tfind({wanted => \\&templateWanted, no_chdir => 1}, $_templatepath);",
+          "after": "\tfind({wanted => \\&templateWanted, no_chdir => 1}, $_vendortemplatepath) if -d $_vendortemplatepath;\n\tfind({wanted => \\&templateWanted, no_chdir => 1}, $_templatepath) if -d $_templatepath;"
+        },
+        {
+          "label": "Windows username without passwd database",
+          "before": "sub getUserName {\n\tmy $pw = getpw(getuid());",
+          "after": "sub getUserName {\n\treturn $ENV{'USERNAME'} || $ENV{'USER'} || \"Windows User\" if $^O eq \"MSWin32\";\n\tmy $pw = getpw(getuid());"
+        },
+        {
+          "label": "Windows home without passwd database",
+          "before": "sub getHomeDir {\n\tmy $pw = getpw(getuid());",
+          "after": "sub getHomeDir {\n\tif ($^O eq \"MSWin32\") {\n\t\tfor my $home ($ENV{'USERPROFILE'}, $ENV{'HOME'},\n\t\t\t(defined($ENV{'HOMEDRIVE'}) && defined($ENV{'HOMEPATH'}) ? $ENV{'HOMEDRIVE'}.$ENV{'HOMEPATH'} : undef)) {\n\t\t\treturn $home if defined($home) && length($home) && -d $home;\n\t\t}\n\t\texitWithError(\"Cannot locate the Windows user home directory.\");\n\t}\n\tmy $pw = getpw(getuid());"
+        },
+        {
+          "label": "Root and help implementation",
+          "before": "sub promptIfMissing {",
+          "after": "sub resolveTheosRoot {\n\tmy $root;\n\tif (defined($ENV{'THEOSMAKE_HOME'}) && length($ENV{'THEOSMAKE_HOME'})) {\n\t\t$root = File::Spec->catdir($ENV{'THEOSMAKE_HOME'}, \"theos\");\n\t} elsif (defined($ENV{'THEOS'}) && length($ENV{'THEOS'})) {\n\t\t$root = $ENV{'THEOS'};\n\t} else {\n\t\t$root = File::Spec->catdir($FindBin::RealBin, \"..\", \"..\", \"..\");\n\t}\n\t$root = abs_path($root);\n\texitWithError(\"Cannot locate a complete Theos NIC runtime. Set THEOSMAKE_HOME to its runtime directory.\")\n\t\tif !defined($root) || !-d File::Spec->catdir($root, \"vendor\", \"nic\", \"bin\", \"lib\", \"NIC\")\n\t\t|| !-d File::Spec->catdir($root, \"vendor\", \"templates\");\n\treturn $root;\n}\n\nsub printHelp {\n\tprint \"NIC 2.0 - New Instance Creator (native Windows)\\n\";\n\tprint \"Usage: nic.pl [options] [ProjectName]\\n\";\n\tprint \"  --help, -h                  Show this help without creating files\\n\";\n\tprint \"  --list, -l                  List installed template names\\n\";\n\tprint \"  --template, -t NAME         Select an exact name from --list\\n\";\n\tprint \"  --nic PATH                  Use a template archive directly\\n\";\n\tprint \"  --name, -n NAME             Project name\\n\";\n\tprint \"  --packagename, -p PACKAGE   Package identifier\\n\";\n\tprint \"  --user, -u AUTHOR           Author and maintainer\\n\";\n\tprint \"Without a selected template, NIC prompts interactively.\\n\";\n}\n\nsub promptIfMissing {"
+        },
+        {
+          "label": "Quote and normalize the Windows prettyname directory",
+          "before": "\t(my $prettyname = $nicfile) =~ s/$::_templatepath\\/(.*)\\.nic(\\.tar)?/$1/g;",
+          "after": "\t# Match the literal template directory, never interpret Windows backslashes\n\t# or punctuation in its path as regular expression syntax.\n\tmy $prettyname = $nicfile;\n\tmy $displayroot = $::_templatepath;\n\tfor ($prettyname, $displayroot) { s{\\\\}{/}g; }\n\t$prettyname =~ s{^\\Q$displayroot\\E/(.*)\\.nic(?:\\.tar)?$}{$1};"
+        }
+      ],
+      "upgradeFromSHA256": [
+        "3EEDD2415BF9FB3BE5B60A0E5AA4636A581EAC30BD81BB0B150376E9E1409AA2"
+      ]
+    },
+    {
+      "path": "theos/vendor/nic/bin/lib/NIC/NICBase/File.pm",
+      "beforeSHA256": "DDF125ECED1C88699F8FB6EE48625340A02468FC25A5493BC71EB03BC5D309DE",
+      "afterSHA256": "4ACFA927489C81C41EDED53E4608E3FF66EA63618B739DA0076DF5EFAA2FB9EA",
+      "changes": [
+        {
+          "label": "Preserve binary template resources",
+          "before": "open(my $nicfile, \">\", $filename) or return 0;",
+          "after": "open(my $nicfile, \">\", $filename) or return 0;\n\tbinmode($nicfile); # Preserve LF text and binary resources on native Windows."
+        }
+      ],
+      "upgradeFromSHA256": []
+    }
+  ]
+}
