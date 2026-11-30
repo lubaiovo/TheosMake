@@ -83,3 +83,4 @@ foreach ($file in Get-ChildItem -LiteralPath (Join-Path $theos 'makefiles') -Fil
 & (Join-Path $PSScriptRoot 'Patch-ParallelSettings.ps1') -RuntimeDirectory $root
 & (Join-Path $PSScriptRoot 'Patch-NicWindows.ps1') -RuntimeDirectory $root
 & (Join-Path $PSScriptRoot 'Patch-SshRuntime.ps1') -RuntimeDirectory $root
+& (Join-Path $PSScriptRoot 'Patch-ObfuscationRuntime.ps1') -RuntimeDirectory $root

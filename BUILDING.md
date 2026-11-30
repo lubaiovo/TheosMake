@@ -1,24 +1,18 @@
 # 构建
 
-项目由 Windows 原生构建入口、Theos 适配脚本、LLVM 补丁和安装器组成。
+项目包含 Windows 原生构建入口、Theos 适配脚本和 LLVM 编译器补丁。
 
-## 构建入口与安装器
+## 构建入口
 
 准备 Windows x64、Git、Go、Python 3 和 MinGW `windres`。
 
 ```powershell
 go test ./cmd/theosmake
-go build -trimpath -ldflags '-s -w' -o build/theosmake.exe ./cmd/theosmake
-go build -trimpath -ldflags '-s -w -H windowsgui' -o build/theosmake-settings.exe ./cmd/theosmake
-
-cd installer
-go test ./...
-go vet ./...
-go build -trimpath -ldflags '-s -w -H windowsgui' -o ../build/setup-ui.exe .
-cd ..
+go vet ./cmd/theosmake
+.\tools\Build-Helpers.ps1 -RuntimeDirectory C:\Build\TheosMakeBase
 ```
 
-`setup-ui.exe` 是安装器界面壳。完整 EXE 由后面的离线打包步骤生成。
+管理器 EXE 和完整环境包在 [Releases](https://github.com/lubaiovo/TheosMake/releases) 下载。
 
 ## 准备基础环境
 
@@ -58,23 +52,18 @@ $lldHash=(Get-FileHash C:\Build\lld\build-native\bin\lld.exe).Hash
 
 CPU 优化源码包含在 `native/llvm-cpu`。常量 C++ vptr 认证变更包含在 `native/llvm-arm64e-vptr`。arm64e LLD 使用固定上游快照，未添加本地源码修改。
 
-## 生成完整 EXE
+## 构建混淆编译器
 
-取得微软 VC x64 Redistributable 后，用已验证的 runtime 制作 ZIP 载荷：
+Release 的 `TheosMake-Obfuscation-0.2.0-source.zip` 包含当前编译器所用的 LLVM/Clang 构建源、CPU/PAC 修复、两套混淆 pass、许可证、SHA-256 清单及构建脚本。解压后在配置好 MSVC 和 Windows SDK 的环境中运行 `Build-Compiler.ps1`，可使用普通 CMake/Ninja 构建；不需要预先存在的 LLVM 静态库。
 
-```powershell
-python installer/payload-tools/Build-Payload.py --runtime C:\Build\TheosMakeRuntime --source . --vc-redist C:\Build\vc_redist.x64.exe --stage C:\Build\Payload --output C:\Build\payload.zip
-.\installer\Build.ps1 -Payload C:\Build\payload.zip -GoExecutable C:\Go\bin\go.exe -PythonExecutable C:\Python\python.exe -WindresExecutable C:\Tools\bin\windres.exe
-```
-
-输出目录为 `dist/installer-v0.1.0/release`。安装器含启动检测、文件校验、解压、事务安装、环境登记和编译设置。默认不创建桌面图标。
+已有固定 CPU/PAC LLVM19 构建时，也可使用 `native/obfuscation/Build-Obfuscation.ps1` 进行隔离链接。该脚本复用固定 LLVM 库，只编译新的 BackendUtil 和两套 pass。可选扩展包独立于标准离线载荷发布，使用方式见 `native/obfuscation/README.md`。
 
 ## 验证
 
 ```powershell
 .\tools\Test-Integration.ps1 -RuntimeDirectory C:\Build\TheosMakeRuntime -GoExecutable C:\Go\bin\go.exe
 .\tools\Test-IpaPackage.ps1 -RuntimeDirectory C:\Build\TheosMakeRuntime
-.\installer\payload-tools\Test-Registration.ps1 -FixtureDirectory C:\Build\RegistrationTest
+
 ```
 
 各集成脚本支持独立输出目录，参数以脚本开头的 `param` 为准。

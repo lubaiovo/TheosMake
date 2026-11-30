@@ -1,8 +1,8 @@
 package main
 
 import (
+	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 )
 
@@ -46,7 +46,16 @@ func clang(name string, args []string) (int, error) {
 	if err != nil {
 		return 1, err
 	}
-	code, err := run(filepath.Join(root, "toolchain", "windows", "iphone", "bin", name+".exe"), args, clangChildEnvironment(os.Environ()))
+	profile, err := selectedCompilerProfile(os.Environ())
+	if err != nil {
+		return 1, err
+	}
+	executable := compilerExecutable(root, name, profile)
+	if info, statErr := os.Stat(executable); statErr != nil || !info.Mode().IsRegular() {
+		return 1, fmt.Errorf("%s compiler is not installed: %s", profile, executable)
+	}
+	compilerArgs := compilerProfileArguments(root, name, profile, args)
+	code, err := run(executable, compilerArgs, clangChildEnvironment(os.Environ()))
 	if err != nil || code != 0 {
 		return code, err
 	}

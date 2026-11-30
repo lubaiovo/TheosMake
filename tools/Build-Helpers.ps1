@@ -1,15 +1,24 @@
 [CmdletBinding()]
 param(
     [string]$RuntimeDirectory=(Join-Path (Split-Path $PSScriptRoot -Parent) 'runtime'),
-    [string]$GoExecutable
+    [string]$GoExecutable,
+    [string]$WindresExecutable
 )
 $ErrorActionPreference='Stop'
 $RuntimeDirectory=[IO.Path]::GetFullPath($RuntimeDirectory)
 $project=Split-Path $PSScriptRoot -Parent
 $go=if($GoExecutable){(Resolve-Path -LiteralPath $GoExecutable).Path}else{Join-Path $project '.work\tooling\go\bin\go.exe'}
 if (-not (Test-Path -LiteralPath $go)) { $go=(Get-Command go -ErrorAction Stop).Source }
+if($WindresExecutable){$WindresExecutable=(Resolve-Path -LiteralPath $WindresExecutable).Path}
 Push-Location $project
 try {
+    New-Item -ItemType Directory -Path build -Force | Out-Null
+    $windres=if($WindresExecutable){(Resolve-Path -LiteralPath $WindresExecutable).Path}else{Join-Path $project '.work/w64devkit/w64devkit/bin/windres.exe'}
+    if(-not(Test-Path -LiteralPath $windres)){$windres=(Get-Command windres -ErrorAction Stop).Source}
+    $manifest=(Join-Path $project 'assets/utf8.manifest').Replace('\','/')
+    [IO.File]::WriteAllText((Join-Path $project 'build/theosmake.rc'),('1 24 "'+$manifest+'"'),[Text.UTF8Encoding]::new($false))
+    & $windres -i (Join-Path $project 'build/theosmake.rc') -o (Join-Path $project 'cmd/theosmake/resource_windows_amd64.syso') -O coff
+    if($LASTEXITCODE){throw 'Native UTF-8 resource build failed.'}
     & $go fmt ./cmd/theosmake
     if ($LASTEXITCODE) { throw 'Go formatting failed.' }
     & $go test ./cmd/theosmake

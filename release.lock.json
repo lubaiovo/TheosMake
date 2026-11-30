@@ -1,8 +1,9 @@
 {
-  "schema": 1,
+  "schema": 2,
   "repository": "lubaiovo/TheosMake",
-  "tag": "v0.1.4",
-  "asset": "TheosMake-Setup-0.1.4.exe",
-  "bytes": 329342454,
-  "sha256": "fa7160ebcabc0c1dd0c1c91f527429acd5a35daee0cbb72c1628e62ca338dad5"
+  "tag": "v0.3.0",
+  "asset": "TheosMake-Manager-0.3.0.exe",
+  "bytes": 7937536,
+  "sha256": "57d273536db9b80ae289b35cb59e85e75a61185b0e2149e07770de711105ff47",
+  "runtimeVersion": "0.2.0"
 }

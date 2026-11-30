@@ -1,0 +1,8 @@
+Package: dev.theosmake.arm64eprobe
+Name: TheosMake arm64e Probe
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Native Windows arm64e link and packaging verification fixture.
+Maintainer: TheosMake
+Author: TheosMake
+Section: Tweaks

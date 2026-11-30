@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "hikariRepository": "https://github.com/HikariObfuscator/Hikari",
+  "hikariCommit": "ecdf30fa1a4635a76c3b528a41eb48d791f4be95",
+  "coreRepository": "https://github.com/HikariObfuscator/Core",
+  "coreCommit": "077f07964aa5cbdaf4efaa48ed5d7939596d9a0c",
+  "headersRepository": "https://github.com/HikariObfuscator/Headers",
+  "headersCommit": "02526ac3f771d4861c7a20a44aa5a7c49e0d3af3",
+  "licenseRepository": "https://github.com/HikariObfuscator/Hikari.wiki",
+  "licenseCommit": "3d8326120100bd17de01740512ebbb601198a03e",
+  "licenseFile": "LICENSE-HIKARI.md",
+  "upstreamFiles": [
+    {
+      "file": "upstream/FunctionWrapper.cpp",
+      "sha256": "C5F0095EDFC55F2B8BB767FDD3C18E180B5878BDA109E21E601F321F7076AE1D"
+    },
+    {
+      "file": "upstream/IndirectBranch.cpp",
+      "sha256": "C9CE43FC6377083A2175B4FE64ADCF994043CC12553896E3EB758BECF690187B"
+    },
+    {
+      "file": "upstream/README.md",
+      "sha256": "1056A2541AF8CE370799D03E3365458DEB96A3EAD134188CCB1D8FA487282B74"
+    },
+    {
+      "file": "upstream/SplitBasicBlocks.cpp",
+      "sha256": "1688E4ED77899779BC723E3C74E4701C14BA44137AD5442F285749B6FF564148"
+    },
+    {
+      "file": "upstream/StringEncryption.cpp",
+      "sha256": "CFE0A4F980F5F8D64DBC3C20BE40A4FCE064FBF73EBE6F152CFF1A7B869AA09A"
+    }
+  ]
+}

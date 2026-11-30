@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "llvmBaseCommit": "d2c98bfaf312d5301b91854992ccf64e9fbb3a0d",
+  "original": {
+    "repository": "https://github.com/obfuscator-llvm/obfuscator",
+    "commit": "42f732c274e7cf9d7ddf2097bfc181de7587147e",
+    "branch": "llvm-4.0",
+    "license": "University of Illinois/NCSA Open Source License (HEIG-VD notice)",
+    "files": [
+      {
+        "name": "BogusControlFlow.cpp",
+        "sha256": "79D4404C8A916D04DFE92DF810B79FECB6224A076AFFFA33C3ACD21D8499DA00",
+        "url": "https://raw.githubusercontent.com/obfuscator-llvm/obfuscator/42f732c274e7cf9d7ddf2097bfc181de7587147e/lib/Transforms/Obfuscation/BogusControlFlow.cpp"
+      },
+      {
+        "name": "Flattening.cpp",
+        "sha256": "9DF58B3B8522702141E1DED1C6457D1F846DA09A56F18DC9C3F91E09806A7862",
+        "url": "https://raw.githubusercontent.com/obfuscator-llvm/obfuscator/42f732c274e7cf9d7ddf2097bfc181de7587147e/lib/Transforms/Obfuscation/Flattening.cpp"
+      },
+      {
+        "name": "Substitution.cpp",
+        "sha256": "C5B1BB3C01748963A1A8FEB76888B809D53ADE8CE8B1CEA079406643ED0AFA70",
+        "url": "https://raw.githubusercontent.com/obfuscator-llvm/obfuscator/42f732c274e7cf9d7ddf2097bfc181de7587147e/lib/Transforms/Obfuscation/Substitution.cpp"
+      },
+      {
+        "name": "Utils.cpp",
+        "sha256": "12B791785CA6FB3841E231206DBECCAE57F04316DC2FBD64285F8E247B74B98C",
+        "url": "https://raw.githubusercontent.com/obfuscator-llvm/obfuscator/42f732c274e7cf9d7ddf2097bfc181de7587147e/lib/Transforms/Obfuscation/Utils.cpp"
+      }
+    ]
+  },
+  "reviewedPort": {
+    "repository": "https://github.com/DreamSoule/ollvm17",
+    "commit": "b58debfd7f62c55f0a83ce975527f378b145ad6a",
+    "archiveSHA256": "4062311FAD2CB0DDBE88E084371B54DE1701163F51D3236BC84D54A387880261",
+    "use": "Reviewed new-PM integration; not vendored or claimed as verbatim source"
+  },
+  "adapted": {
+    "source": "TheosOLLVM.cpp",
+    "sha256": "91504A78308AB98C8949B103EE4D0AAF623D475D97410B3CC993B7C9A39DF204",
+    "entry": "llvm::registerTheosOLLVM(llvm::PassBuilder&)",
+    "objectSHA256": "8F6BA272423D3C39A223C5C964654B141005F8BC03CD3905026E6946415F4513",
+    "driverSHA256": "036C0DEAA8FEB01112129B8ED6B24595F6F3E8BA5B0617DE19DE31CADCE4F5C4"
+  },
+  "validation": {
+    "report": "reports/validation.json",
+    "sha256": "92994AC1630E8AF09D0FEF7132A00A2234F3EEEF7A37C09B22D9782ECBAC2C0E",
+    "status": "pass",
+    "items": 45,
+    "nativeComparisons": 2097216
+  }
+}

@@ -1,0 +1,2653 @@
+{
+  "status": "pass",
+  "output": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903",
+  "inputs": [
+    {
+      "path": "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+      "sha256": "184c7fb73c5ee491ac175e57c9445b5d0b2692a3c9406b4b11dceddecbf34020",
+      "bytes": 77469184
+    },
+    {
+      "path": "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+      "sha256": "036c0deaa8feb01112129b8ed6b24595f6f3e8ba5b0617de19de31cadce4f5c4",
+      "bytes": 19671040
+    },
+    {
+      "path": "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\TheosOLLVM.cpp",
+      "sha256": "91504a78308ab98c8949b103ee4d0aaf623d475d97410b3cc993b7c9a39df204",
+      "bytes": 14843
+    },
+    {
+      "path": "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\semantics.c",
+      "sha256": "95520ccc2b099bac761d6fb4d8b803e8382e6b4acb6e7a242c7a007f19d7d85a",
+      "bytes": 1037
+    },
+    {
+      "path": "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\boundaries.cpp",
+      "sha256": "28e0cef5c56666c8958ee269054f613e0cffc419507bfdc544faab6d64854bf6",
+      "bytes": 566
+    }
+  ],
+  "tests": [
+    {
+      "name": "native-O0-none",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 0,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none.obj",
+        "sha256": "a521dd2b3e91e5ea2e06d6f60449e394be0b652eaccec344a05bdf8c359359af",
+        "bytes": 2001
+      }
+    },
+    {
+      "name": "native-O0-none-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 0,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none-backendO2.obj",
+        "sha256": "88e350023f53233cdf575155f61ae5f6ef95f42d9900ff094ac36ae333b1861b",
+        "bytes": 1890
+      }
+    },
+    {
+      "name": "native-O0-fla",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 0,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla.obj",
+        "sha256": "c8989cb35b4761d8589848a5909161b75c4d87a1975f550faee51c38d6a38e4e",
+        "bytes": 2463
+      }
+    },
+    {
+      "name": "native-O0-fla-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 0,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla-backendO2.obj",
+        "sha256": "9222c2050edcdbf09790759717bcb9908c92d322f07f0387517ab557260e3fcc",
+        "bytes": 2352
+      }
+    },
+    {
+      "name": "native-O0-bcf",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 15,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.obj",
+        "sha256": "ea43861ef7e8b5ed11ca43c56f7b9b2f138bdf7b10088990ee3220b1e3bddc11",
+        "bytes": 3383
+      }
+    },
+    {
+      "name": "native-O0-bcf-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 15,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf-backendO2.obj",
+        "sha256": "081ecc1a9037752f64a34e1d187319f3beaab6688866d196c2f9059932200a8d",
+        "bytes": 3192
+      }
+    },
+    {
+      "name": "native-O0-sub",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 0,
+        "sub": 22,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub.obj",
+        "sha256": "a6f5821230c507b886c8617f24b6860a63d88ad8bca98aeb1176d18d7253d489",
+        "bytes": 2209
+      }
+    },
+    {
+      "name": "native-O0-sub-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 0,
+        "sub": 22,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub-backendO2.obj",
+        "sha256": "28e93b4a5a1f18057e13bdc81d3a645f2957aed994b91043b0d18817619aca86",
+        "bytes": 2098
+      }
+    },
+    {
+      "name": "native-O0-all",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 15,
+        "sub": 74,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.obj",
+        "sha256": "f027cd505673b5a977dec5bd15c31187d1c3f25bf36ffbeb235f37ef57f21135",
+        "bytes": 5925
+      }
+    },
+    {
+      "name": "native-O0-all-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 15,
+        "sub": 74,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-backendO2.obj",
+        "sha256": "29608d479b16eda014e263b934aa17d1d816cd12da3ea178557b386dcd46d443",
+        "bytes": 5766
+      }
+    },
+    {
+      "name": "native-O0-all-rounds",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 30,
+        "sub": 549,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.obj",
+        "sha256": "73cbfbc77b936d30caa6350b7319450623da935aceac5e6b3efb3789208274b3",
+        "bytes": 15057
+      }
+    },
+    {
+      "name": "native-O0-all-rounds-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 30,
+        "sub": 549,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds-backendO2.obj",
+        "sha256": "b82ec0c0f2b8d94921d48e7f452f0562c42f29aad657ab29ac5489a69e659cd0",
+        "bytes": 15426
+      }
+    },
+    {
+      "name": "native-O0-all-seed1",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 15,
+        "sub": 74,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.obj",
+        "sha256": "20de140f83be7378e7b30b5e17d01ed0d54b02bcac65d6f7f6132017e354f054",
+        "bytes": 5925
+      }
+    },
+    {
+      "name": "native-O0-all-seed1-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 15,
+        "sub": 74,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1-backendO2.obj",
+        "sha256": "bdaa8750ffc1d83569f12e61af283c16edde8b6aa810d71d8d2fc3c361455be3",
+        "bytes": 5766
+      }
+    },
+    {
+      "name": "native-O0-all-seedmax",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 15,
+        "sub": 74,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.obj",
+        "sha256": "83d0d579d972455894f7ee47778a10e446ab68175c2d3ee471c97a387f0e217e",
+        "bytes": 5941
+      }
+    },
+    {
+      "name": "native-O0-all-seedmax-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 15,
+        "sub": 74,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax-backendO2.obj",
+        "sha256": "0f316218e8f5bc95eb3cb714157c9e38e23ae1d98264cb253010c582160ca567",
+        "bytes": 5782
+      }
+    },
+    {
+      "name": "native-O1-none",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 0,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none.obj",
+        "sha256": "639b4e413f4931fd345c7ec7bbb9dd89a297c1d378577a0e40c124089be37da3",
+        "bytes": 2339
+      }
+    },
+    {
+      "name": "native-O1-none-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 0,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none-backendO2.obj",
+        "sha256": "895154dc02b6211c6a879e9214798227a1042bf148ead0502d0d1479836f056e",
+        "bytes": 1897
+      }
+    },
+    {
+      "name": "native-O1-fla",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 0,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla.obj",
+        "sha256": "95b8926d1ff78a9f7b8d581eb97b975b883322157687f4ddc960fa43ee91e81c",
+        "bytes": 2625
+      }
+    },
+    {
+      "name": "native-O1-fla-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 0,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla-backendO2.obj",
+        "sha256": "696ca37081bea0d26cbb7b45f72fe4a1f123fd09a95008895439003f5ca05549",
+        "bytes": 2131
+      }
+    },
+    {
+      "name": "native-O1-bcf",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 12,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.obj",
+        "sha256": "23724dadc784a6926f5da4fadf0da6762a495263bb370d2a677e6dccaa5991bd",
+        "bytes": 3547
+      }
+    },
+    {
+      "name": "native-O1-bcf-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 12,
+        "sub": 0,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf-backendO2.obj",
+        "sha256": "321370d88f74ed9f10b76a8eee87b469b0c6610282fb1f1f8c1008bc5409850f",
+        "bytes": 3177
+      }
+    },
+    {
+      "name": "native-O1-sub",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 0,
+        "sub": 20,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub.obj",
+        "sha256": "21264d01e390a09cb5151977b1096817516d1d9d9456e1a6e389c6ae1f292eb1",
+        "bytes": 2515
+      }
+    },
+    {
+      "name": "native-O1-sub-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 0,
+        "bcf": 0,
+        "sub": 20,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub-backendO2.obj",
+        "sha256": "05f5c9928c59089220a59abe87dad06b7f56d8192db3dc5318e34720c664cbe9",
+        "bytes": 1949
+      }
+    },
+    {
+      "name": "native-O1-all",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 12,
+        "sub": 64,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.obj",
+        "sha256": "e0a593225efbf4faddbdb83b150f531bc4e89a7edc8fea94dad143ef818f5c37",
+        "bytes": 5561
+      }
+    },
+    {
+      "name": "native-O1-all-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 12,
+        "sub": 64,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-backendO2.obj",
+        "sha256": "081fa75ae3edb457437146c535a5ba6adcd8ef825f05812aa5129ce4be992bae",
+        "bytes": 4519
+      }
+    },
+    {
+      "name": "native-O1-all-rounds",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 24,
+        "sub": 454,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.obj",
+        "sha256": "7d5411f99bc7874c509223f2426096e25b3534ea7bed6acd411ed8bc13f42bee",
+        "bytes": 12857
+      }
+    },
+    {
+      "name": "native-O1-all-rounds-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 24,
+        "sub": 454,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds-backendO2.obj",
+        "sha256": "b237b1362b090ea9147707aed7ae670c3e7d7db63ab15639bd2c86548c6bb51f",
+        "bytes": 7047
+      }
+    },
+    {
+      "name": "native-O1-all-seed1",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 12,
+        "sub": 64,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.obj",
+        "sha256": "693ad0231ac674ed914956038340d6767a1f679d5879502fdbc7ea529ad3cd40",
+        "bytes": 5577
+      }
+    },
+    {
+      "name": "native-O1-all-seed1-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 12,
+        "sub": 64,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1-backendO2.obj",
+        "sha256": "49fbce9d7e252c1bb8e59924d86a3c66e3dda1d002a4b87bd2b2fb5dfd938e52",
+        "bytes": 4359
+      }
+    },
+    {
+      "name": "native-O1-all-seedmax",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 12,
+        "sub": 64,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.obj",
+        "sha256": "a60eabfd4ff6fdcdc8e971c73267c8185c908cb609d61e066196d787770dd8dd",
+        "bytes": 5577
+      }
+    },
+    {
+      "name": "native-O1-all-seedmax-backendO2",
+      "result": "pass",
+      "input_pairs": 65538,
+      "statistics": {
+        "fla": 1,
+        "bcf": 12,
+        "sub": 64,
+        "cfg_skipped": 0
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax-backendO2.obj",
+        "sha256": "ab31114bdcd7f6f7449b948de09d30b7d26313006d5848ebb0451bae1b6eb548",
+        "bytes": 4535
+      }
+    },
+    {
+      "name": "ios-arm64-14.0",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0.o",
+        "sha256": "d624b1c38c085ee918e304f721d9fd8ff25d61c3953a5b0d33bd8c00a8e271cb",
+        "bytes": 3456
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64-14.0-backendO2",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0-backendO2.o",
+        "sha256": "f82ce432267daa04f5d17cffd71c595558a25326bae544a171a0cef05bf98a0b",
+        "bytes": 3512
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64-15.0",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0.o",
+        "sha256": "3fdc40245bd5ad8d4c029a530e229b431514ddb14e5361bf451874e3314d3fc8",
+        "bytes": 3456
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64-15.0-backendO2",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0-backendO2.o",
+        "sha256": "ee8cd91777f94491d07a5488fb56679bac05b6c4ae4a2dff5ea1e509c9813212",
+        "bytes": 3512
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64-16.0",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0.o",
+        "sha256": "866ab35d4f5c8e2995ff6801de62bafc0eab35757121e794b65f9d9d76dd0683",
+        "bytes": 3456
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64-16.0-backendO2",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0-backendO2.o",
+        "sha256": "6aa085b60234a6abafc7cf8118a72f8311c4b912f7e17d1c7290cddfee2dc1b6",
+        "bytes": 3512
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64e-14.0",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0.o",
+        "sha256": "bb8a6077a8348ebaf5e141fc5b5487a5afbb13c2ed608dec85ee518a70b5b414",
+        "bytes": 3648
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64e-14.0-backendO2",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0-backendO2.o",
+        "sha256": "8aad1d343a46f8199a5ee8eeb28f2cd6acb51e13c32e1f27c9003dafa3dd8774",
+        "bytes": 3520
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64e-15.0",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0.o",
+        "sha256": "822928c2970c3bd9e27d08a65640a7320e43d52b4e7347277b2970b872a6a4e5",
+        "bytes": 3648
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64e-15.0-backendO2",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0-backendO2.o",
+        "sha256": "1d53199bc6253230625ac858bb2e6d1f9ec4da70573d39f57c74f256f5eb1c7b",
+        "bytes": 3520
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64e-16.0",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0.o",
+        "sha256": "db394d5d66f4ae0536c7e46f901b6bc586b5b8a60327c98af05a7ff3cf8a44ca",
+        "bytes": 3648
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "ios-arm64e-16.0-backendO2",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 23,
+        "cfg_skipped": 2
+      },
+      "object": {
+        "path": "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0-backendO2.o",
+        "sha256": "a0c54e0fa3a7dee48b3db47e03bc7384ce9cf182c4b0fd5ba92441d4f45872f2",
+        "bytes": 3520
+      },
+      "runtime_tested": false
+    },
+    {
+      "name": "annotations-without-flags",
+      "result": "pass",
+      "statistics": {
+        "fla": 1,
+        "bcf": 4,
+        "sub": 16,
+        "cfg_skipped": 0
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "emit-native-O0",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-S",
+        "-emit-llvm",
+        "-O0",
+        "-fno-inline",
+        "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\semantics.c",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-none-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none.ll",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-none-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-none-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-none-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-none-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-none-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-none-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-none-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-fla-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla.ll",
+        "-ollvm-report",
+        "-fla"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-fla-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-fla-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-fla-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-fla-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-fla-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-fla-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-fla-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-bcf-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.ll",
+        "-ollvm-report",
+        "-bcf",
+        "-bcf_prob=100"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-bcf-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-bcf-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-bcf-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-bcf-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-bcf-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-bcf-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-bcf-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-bcf-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-sub-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub.ll",
+        "-ollvm-report",
+        "-sub"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-sub-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-sub-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-sub-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-sub-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-sub-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-sub-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-sub-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.ll",
+        "-ollvm-report",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-rounds-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.ll",
+        "-ollvm-report",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-bcf_loop=2",
+        "-sub",
+        "-sub_loop=2"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-rounds-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-rounds-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-rounds-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-rounds-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-rounds-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-rounds-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-rounds-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-rounds-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seed1-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.ll",
+        "-ollvm-report",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-seed=1"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seed1-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seed1-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seed1-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seed1-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seed1-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seed1-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seed1-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seed1-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seedmax-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.ll",
+        "-ollvm-report",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-seed=4294967295"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seedmax-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seedmax-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seedmax-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seedmax-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seedmax-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seedmax-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O0-all-seedmax-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O0-all-seedmax-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "emit-native-O1",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-S",
+        "-emit-llvm",
+        "-O1",
+        "-fno-inline",
+        "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\semantics.c",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-none-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none.ll",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-none-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-none-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-none-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-none-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-none-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-none-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-none-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-fla-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla.ll",
+        "-ollvm-report",
+        "-fla"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-fla-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-fla-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-fla-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-fla-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-fla-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-fla-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-fla-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-bcf-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.ll",
+        "-ollvm-report",
+        "-bcf",
+        "-bcf_prob=100"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-bcf-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-bcf-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-bcf-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-bcf-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-bcf-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-bcf-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-bcf-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-bcf-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-sub-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub.ll",
+        "-ollvm-report",
+        "-sub"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-sub-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-sub-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-sub-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-sub-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-sub-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-sub-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-sub-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.ll",
+        "-ollvm-report",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-rounds-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.ll",
+        "-ollvm-report",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-bcf_loop=2",
+        "-sub",
+        "-sub_loop=2"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-rounds-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-rounds-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-rounds-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-rounds-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-rounds-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-rounds-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-rounds-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-rounds-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seed1-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.ll",
+        "-ollvm-report",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-seed=1"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seed1-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seed1-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seed1-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seed1-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seed1-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seed1-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seed1-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seed1-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seedmax-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.ll",
+        "-ollvm-report",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-seed=4294967295"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seedmax-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seedmax-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seedmax-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seedmax-backendO2-coff",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seedmax-backendO2-link",
+      "argv": [
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "/nologo",
+        "/subsystem:console",
+        "/defaultlib:libcmt",
+        "/defaultlib:oldnames",
+        "/out:<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax-backendO2.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax-backendO2.obj"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seedmax-backendO2-execute",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax-backendO2.exe"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "native-O1-all-seedmax-backendO2-assembly",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-S",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\native-O1-all-seedmax-backendO2.s"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-14.0-emit",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios14.0",
+        "-S",
+        "-emit-llvm",
+        "-O0",
+        "-fexceptions",
+        "-fcxx-exceptions",
+        "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\boundaries.cpp",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0-original.ll"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-14.0-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0-original.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0.ll",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-14.0-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios14.0",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-14.0-backendO2-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios14.0",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0-backendO2.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-15.0-emit",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios15.0",
+        "-S",
+        "-emit-llvm",
+        "-O0",
+        "-fexceptions",
+        "-fcxx-exceptions",
+        "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\boundaries.cpp",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0-original.ll"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-15.0-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0-original.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0.ll",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-15.0-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios15.0",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-15.0-backendO2-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios15.0",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-15.0-backendO2.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-16.0-emit",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios16.0",
+        "-S",
+        "-emit-llvm",
+        "-O0",
+        "-fexceptions",
+        "-fcxx-exceptions",
+        "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\boundaries.cpp",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0-original.ll"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-16.0-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0-original.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0.ll",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-16.0-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios16.0",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64-16.0-backendO2-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64-apple-ios16.0",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-16.0-backendO2.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-14.0-emit",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios14.0",
+        "-S",
+        "-emit-llvm",
+        "-O0",
+        "-fexceptions",
+        "-fcxx-exceptions",
+        "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\boundaries.cpp",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0-original.ll"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-14.0-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0-original.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0.ll",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-14.0-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios14.0",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-14.0-backendO2-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios14.0",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-14.0-backendO2.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-15.0-emit",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios15.0",
+        "-S",
+        "-emit-llvm",
+        "-O0",
+        "-fexceptions",
+        "-fcxx-exceptions",
+        "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\boundaries.cpp",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0-original.ll"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-15.0-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0-original.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0.ll",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-15.0-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios15.0",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-15.0-backendO2-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios15.0",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-15.0-backendO2.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-16.0-emit",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios16.0",
+        "-S",
+        "-emit-llvm",
+        "-O0",
+        "-fexceptions",
+        "-fcxx-exceptions",
+        "<workspace>\\development\\obfuscation-v0.1.0\\ollvm\\boundaries.cpp",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0-original.ll"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-16.0-transform",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0-original.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0.ll",
+        "-fla",
+        "-bcf",
+        "-bcf_prob=100",
+        "-sub",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-16.0-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios16.0",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "ios-arm64e-16.0-backendO2-macho",
+      "argv": [
+        "<workspace>\\.work\\llvm-cpu-arm64e\\build\\bin\\clang.exe",
+        "-target",
+        "arm64e-apple-ios16.0",
+        "-O2",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64e-16.0-backendO2.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "annotations-without-flags",
+      "argv": [
+        "<workspace>\\.work\\obfuscation\\ollvm\\ollvm-ir.exe",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\ios-arm64-14.0-original.ll",
+        "-o",
+        "<workspace>\\.work\\obfuscation\\ollvm\\tests\\matrix-20261130-051903\\annotation-only.ll",
+        "-bcf_prob=100",
+        "-ollvm-report"
+      ],
+      "returncode": 0
+    }
+  ],
+  "native_input_pair_comparisons": 2097216,
+  "limitations": [
+    "Windows x64 runtime equality tests; iOS arm64/arm64e tests are code generation only, not real device execution.",
+    "No obfuscation-strength claim. Seed is reproducible, not cryptographic.",
+    "EH/indirect CFG/dynamic stack are conservatively excluded from fla/bcf; integer sub can still apply."
+  ]
+}

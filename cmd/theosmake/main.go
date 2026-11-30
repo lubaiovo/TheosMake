@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-const version = "0.1.4-dev"
+const version = "0.2.0-dev"
 
 func main() {
 	code, err := dispatch(strings.TrimSuffix(strings.ToLower(filepath.Base(os.Args[0])), ".exe"), os.Args[1:])
@@ -97,6 +97,8 @@ func dispatch(name string, args []string) (int, error) {
 	case "jobs":
 		printConfiguredJobs()
 		return 0, nil
+	case "compiler":
+		return compilerCommand(args[1:])
 	case "settings":
 		return settingsGUI()
 	case "help", "--help", "-h":
@@ -126,6 +128,7 @@ func usage() {
   theosmake inspect-deb FILE     validate and list a gzip-compressed Debian archive
   theosmake pack-deb -b DIR OUT  create a real Debian package
   theosmake jobs                print configured parallel job count
+  theosmake compiler [NAME]     show or set standard, hikari or ollvm
   theosmake settings            open native Windows build settings
   theosmake nic [arguments]     create a project; --list lists templates
   theosmake logos [arguments]   run the bundled Logos preprocessor
@@ -256,7 +259,11 @@ func makeProject(args []string) (int, error) {
 	}
 	restore := enableTerminal()
 	defer restore()
-	return run(filepath.Join(root, "libexec", "gnumake.exe"), args, buildEnv(root))
+	environment, err := compilerBuildEnvironment(buildEnv(root))
+	if err != nil {
+		return 2, err
+	}
+	return run(filepath.Join(root, "libexec", "gnumake.exe"), args, environment)
 }
 
 func targetArgs(args []string) error {

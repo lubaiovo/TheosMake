@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "manager": {
+    "version": "0.3.0",
+    "tag": "v0.3.0",
+    "asset": "TheosMake-Manager-0.3.0.exe",
+    "sha256": "57d273536db9b80ae289b35cb59e85e75a61185b0e2149e07770de711105ff47",
+    "bytes": 7937536
+  },
+  "runtime": {
+    "version": "0.2.0",
+    "tag": "v0.2.0",
+    "asset": "TheosMake-Runtime-0.2.0.zip",
+    "sha256": "9aa59dbd522d1aed2f5daa3483b81e31691cffb31f6296928f6cdd0b8b5d2dd7",
+    "bytes": 325786137,
+    "minimumManager": "0.3.0"
+  },
+  "compilers": [
+    {
+      "profile": "hikari",
+      "version": "0.2.0",
+      "asset": "TheosMake-Obfuscation-0.2.0-win-x64.zip",
+      "sha256": "21fcee42964f7822f3820cb83627e5764a4b23c13eff3c6ac419942978c35748",
+      "minimumRuntime": "0.2.0"
+    },
+    {
+      "profile": "ollvm",
+      "version": "0.2.0",
+      "asset": "TheosMake-Obfuscation-0.2.0-win-x64.zip",
+      "sha256": "21fcee42964f7822f3820cb83627e5764a4b23c13eff3c6ac419942978c35748",
+      "minimumRuntime": "0.2.0"
+    }
+  ]
+}
