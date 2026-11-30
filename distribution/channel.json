@@ -8,11 +8,11 @@
     "bytes": 7937536
   },
   "runtime": {
-    "version": "0.2.0",
-    "tag": "v0.2.0",
-    "asset": "TheosMake-Runtime-0.2.0.zip",
-    "sha256": "9aa59dbd522d1aed2f5daa3483b81e31691cffb31f6296928f6cdd0b8b5d2dd7",
-    "bytes": 325786137,
+    "version": "0.2.1",
+    "tag": "v0.2.1",
+    "asset": "TheosMake-Runtime-0.2.1.zip",
+    "sha256": "cdd9689e96f04be87769825979eb612ebb6cb3591df0bb3b1340afaf0c1104c0",
+    "bytes": 559760473,
     "minimumManager": "0.3.0"
   },
   "compilers": [

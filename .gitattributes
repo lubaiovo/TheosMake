@@ -1,0 +1,2 @@
+# Preserve the upstream bytes checked by Patch-SwiftRuntime.ps1.
+native/swift-support/apinotes/*.apinotes text eol=lf
