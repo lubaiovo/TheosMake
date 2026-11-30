@@ -19,5 +19,6 @@
 | MinGW-w64 runtime | w64devkit x64 运行时 | 许可见 `third_party/component-licenses/COPYING.MinGW-w64-runtime.txt` |
 | Microsoft VC x64 Redistributable | 微软官方原版依赖安装包 | [微软下载页](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)，原始签名随包保留 |
 | iPhoneOS SDK | 安装包所选 SDK | Apple SDK，独立于本项目源码许可 |
+| Swift Windows 工具链及 Dispatch API notes | Swift 6.1.2；API notes 固定提交和哈希见 `native/swift-support/toolchain.lock.json` | Swift Apache-2.0 / Runtime Library Exception，原文与集成说明位于 `native/swift-support`；仅用于隔离 Swift 候选版 |
 
 上游许可原文位于 `third_party/licenses` 和 `third_party/component-licenses`。依赖下载地址及校验值由源码锁文件和 `dependencies.lock.json` 记录。运行时构建会把对应许可复制到安装目录的 `licenses`。

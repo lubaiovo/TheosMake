@@ -58,12 +58,27 @@ Release 的 `TheosMake-Obfuscation-0.2.0-source.zip` 包含当前编译器所用
 
 已有固定 CPU/PAC LLVM19 构建时，也可使用 `native/obfuscation/Build-Obfuscation.ps1` 进行隔离链接。该脚本复用固定 LLVM 库，只编译新的 BackendUtil 和两套 pass。可选扩展包独立于标准离线载荷发布，使用方式见 `native/obfuscation/README.md`。
 
+## 准备 Swift 工具链
+
+Swift 版本、官方 Windows 下载地址与校验值记录在 `native/swift-support/toolchain.lock.json`。下载对应的 Swift 6.1.2 EXE 后，使用 7-Zip 提取编译器和主机运行库：
+
+```powershell
+.\tools\Expand-SwiftBundle.ps1 -Bundle C:\Downloads\swift-6.1.2-RELEASE-windows10.exe -Destination C:\Build\Swift -SevenZip 'C:\Program Files\7-Zip\7z.exe'
+.\tools\Set-SwiftToolchain.ps1 -RuntimeDirectory C:\Build\TheosMakeRuntime -SwiftSdkDirectory C:\Build\Swift\sdk
+```
+
+提取脚本校验完整下载文件和内部 CAB，读取 MSI 文件表恢复目录结构。安装脚本复制工具链、嵌入 UTF-8 清单，添加原生 Swift 辅助程序和 Theos 规则，并更新运行环境文件清单。请先运行 `Build-Helpers.ps1`，确保环境中使用当前源码编译的辅助程序。
+
+Swift 使用随环境携带的 iPhoneOS SDK；默认目标是 iOS 14.0，支持 arm64 和 arm64e。架构由工程的 `ARCHS` 指定。
+
 ## 验证
 
 ```powershell
 .\tools\Test-Integration.ps1 -RuntimeDirectory C:\Build\TheosMakeRuntime -GoExecutable C:\Go\bin\go.exe
 .\tools\Test-IpaPackage.ps1 -RuntimeDirectory C:\Build\TheosMakeRuntime
-
+python tools/Test-Swift.py --runtime C:\Build\TheosMakeRuntime --output C:\Build\SwiftTests
 ```
 
 各集成脚本支持独立输出目录，参数以脚本开头的 `param` 为准。
+
+Swift 矩阵覆盖动态库、工具、应用、Logos 混编、两种架构、中文路径、增量编译、错误恢复、DEB 和 IPA。已安装混淆扩展时可添加 `--with-obfuscation`，验证 Swift 与 Hikari / OLLVM 编译的 C / Objective-C 文件共同链接。测试用库写入独立输出目录。

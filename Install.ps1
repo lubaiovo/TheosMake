@@ -246,6 +246,9 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 try {
     & robocopy.exe $sourcePath $stage /E /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw 'Runtime copy failed.' }
+    foreach($directory in @('home','tmp')) {
+        New-Item -ItemType Directory -Path (Join-Path $stage $directory) -Force | Out-Null
+    }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Uninstall.ps1') -Destination (Join-Path $stage 'Uninstall.ps1')
     if ($sdkToCopy) {
         & robocopy.exe $sdkToCopy (Join-Path $stage ('theos\sdks\'+(Split-Path $sdkToCopy -Leaf))) /E /NFL /NDL /NJH /NJS /NP | Out-Null

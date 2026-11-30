@@ -31,7 +31,7 @@ try {
     & $go build -trimpath -ldflags '-s -w -H windowsgui' -o build/theosmake-settings.exe ./cmd/theosmake
     if ($LASTEXITCODE) { throw 'Native settings build failed.' }
     if (Test-Path -LiteralPath $RuntimeDirectory) {
-        foreach ($name in @('theosmake','make','nic','rsync','dpkg-deb','fakeroot','ld','clang','clang++','install.exec','install.copyFile')) {
+        foreach ($name in @('theosmake','make','nic','rsync','dpkg-deb','fakeroot','ld','clang','clang++','install.exec','install.copyFile','swiftc','generate-output-file-map','parse-swiftc-output')) {
             Copy-Item -LiteralPath build\theosmake.exe -Destination (Join-Path $RuntimeDirectory "bin\$name.exe") -Force
         }
         New-Item -ItemType Directory -Path (Join-Path $RuntimeDirectory 'shims') -Force | Out-Null

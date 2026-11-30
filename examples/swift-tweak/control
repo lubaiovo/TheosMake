@@ -1,0 +1,9 @@
+Package: dev.theosmake.swift-tweak
+Name: TheosMake Swift Tweak
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Native Windows Swift and Logos example
+Maintainer: TheosMake
+Author: TheosMake
+Section: Tweaks
+Depends: mobilesubstrate

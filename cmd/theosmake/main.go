@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-const version = "0.2.0-dev"
+const version = "0.2.1-dev"
 
 func main() {
 	code, err := dispatch(strings.TrimSuffix(strings.ToLower(filepath.Base(os.Args[0])), ".exe"), os.Args[1:])
@@ -45,6 +45,12 @@ func dispatch(name string, args []string) (int, error) {
 		return linkDarwin(args)
 	case "clang", "clang++":
 		return clang(name, args)
+	case "swiftc":
+		return swiftCompile(args)
+	case "generate-output-file-map":
+		return 0, swiftOutputMap(args, os.Stdout)
+	case "parse-swiftc-output":
+		return parseSwiftOutput(args, os.Stdin, os.Stdout, os.Stderr)
 	case "fakeroot":
 		return fakeroot(args)
 	}
@@ -99,6 +105,8 @@ func dispatch(name string, args []string) (int, error) {
 		return 0, nil
 	case "compiler":
 		return compilerCommand(args[1:])
+	case "swift-support-check":
+		return swiftSupportCheck()
 	case "settings":
 		return settingsGUI()
 	case "help", "--help", "-h":
@@ -163,6 +171,15 @@ func homeDir() (string, error) {
 }
 
 func forward(path string) string { return filepath.ToSlash(path) }
+
+func ensureBuildDirectories(root string) error {
+	for _, name := range []string{"home", "tmp"} {
+		if err := os.MkdirAll(filepath.Join(root, name), 0755); err != nil {
+			return fmt.Errorf("prepare runtime %s directory: %w", name, err)
+		}
+	}
+	return nil
+}
 
 func buildEnv(root string) []string {
 	env := os.Environ()
@@ -251,6 +268,9 @@ func runWithNICAffinity(executable string, args []string, env []string, nicAffin
 func makeProject(args []string) (int, error) {
 	root, err := homeDir()
 	if err != nil {
+		return 1, err
+	}
+	if err = ensureBuildDirectories(root); err != nil {
 		return 1, err
 	}
 	args, err = prepareMakePaths(args)

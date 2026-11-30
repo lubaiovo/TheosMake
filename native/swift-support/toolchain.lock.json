@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "swiftVersion": "6.1.2",
+  "host": "x86_64-unknown-windows-msvc",
+  "url": "https://download.swift.org/swift-6.1.2-release/windows10/swift-6.1.2-RELEASE/swift-6.1.2-RELEASE-windows10.exe",
+  "size": 569748368,
+  "sha256": "92a0323ed7dd333c3b05e6e0e428f3a91c77d159f6ccfc8626a996f2ace09a0b",
+  "authenticodeSigner": "Apple Inc.",
+  "packages": ["bld", "rtl", "cli"],
+  "payloadContainer": {
+    "offset": 1301776,
+    "size": 568436244,
+    "sha512": "898e103d4c55969c6416f22a8d65d81c71cf01c1f710e0a290142b5462b6f354becada119c3f6a7790ed08a926a31b0f737f26ee3a72d6d8b4493b143d08d1ac"
+  },
+  "candidateModifications": [
+    "Embed UTF-8 activeCodePage manifest in copied swift.exe, swiftc.exe and swift-frontend.exe."
+  ],
+  "dispatchAPINotes": {
+    "commit": "f9611bc8e745b1b9a98d494236adb6d6c739fe97",
+    "url": "https://raw.githubusercontent.com/swiftlang/swift/f9611bc8e745b1b9a98d494236adb6d6c739fe97/apinotes/Dispatch.apinotes",
+    "sha256": "b354c48b4da0c515870e9e1c5280b0cb62e7cdb1302b91957048c17ff657481a"
+  }
+}

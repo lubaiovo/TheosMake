@@ -45,6 +45,16 @@ if($detected.detection.status -eq 'ready' -and $matchingDestination -and ([versi
 }
 $arguments=@('--install','--no-desktop-shortcut')
 if(-not $Destination -and $detected.detection.status -eq 'registration' -and ($detected.detection.version -replace '-dev$','') -eq $release.runtimeVersion){$Destination=$detected.detection.destination}
+if(-not $Destination){
+    $base=$env:LOCALAPPDATA
+    if(-not $base){$base=[Environment]::GetFolderPath('LocalApplicationData')}
+    if($base -match '\s'){
+        $filesystem=New-Object -ComObject Scripting.FileSystemObject
+        try {$base=$filesystem.GetFolder($base).ShortPath}
+        finally {[void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($filesystem)}
+    }
+    $Destination=Join-Path $base ('TheosMake-'+$release.runtimeVersion)
+}
 if($Destination){
     if($Destination.Contains('"')){throw 'Invalid destination.'}
     $arguments+=@('--destination',('"'+$Destination+'"'))

@@ -2,6 +2,8 @@
 
 在 Windows 上构建 iOS 项目。安装环境后，进入项目目录，直接 `make`。
 
+面向通用 Theos 工程，支持 tweak、动态库、命令行工具和应用。兼容性通过独立示例和真实工程验证。
+
 [下载管理器](https://github.com/lubaiovo/TheosMake/releases/download/v0.3.0/TheosMake-Manager-0.3.0.exe) · [发行版本](https://github.com/lubaiovo/TheosMake/releases) · [编译器说明](native/obfuscation/README.md)
 
 ## 安装
@@ -38,9 +40,29 @@ TARGET = iphone:clang:latest:14.0
 
 - Windows 原生运行，支持多核并行编译。
 - 支持 arm64、iOS 14+ arm64e、Logos、DEB / IPA 打包和签名。
+- 内置 Swift 6.1.2，支持 Swift 与 C / Objective-C 混合编译、Foundation 和 UIKit。
 - 支持中文及带空格的项目路径，保留 Theos 构建输出。
 - 内置原生 SSH：设置 `THEOS_DEVICE_IP` 后运行 `theosmake ssh`。
 - `theosmake doctor` 检查环境，`nic` 创建项目。
+
+## Swift
+
+运行环境 **0.2.1** 起可直接在 Theos Makefile 中添加 `.swift` 文件：
+
+```make
+TARGET := iphone:clang:16.5:14.0
+ARCHS = arm64 arm64e
+include $(THEOS)/makefiles/common.mk
+
+TWEAK_NAME = SwiftTweak
+SwiftTweak_FILES = Tweak.x Greeter.swift
+SwiftTweak_FRAMEWORKS = Foundation
+SwiftTweak_CFLAGS = -fobjc-arc
+
+include $(THEOS)/makefiles/tweak.mk
+```
+
+支持双架构编译、中文路径、增量构建和 rootful / rootless 打包。[完整示例](examples/swift-tweak) · [Swift 使用说明](docs/SWIFT.md)
 
 ## 编译器
 

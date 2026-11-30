@@ -22,6 +22,36 @@ func TestDependencyPaths(t *testing.T) {
 	}
 }
 
+func TestBuildDirectoriesAfterArchiveExtraction(t *testing.T) {
+	root := t.TempDir()
+	if err := ensureBuildDirectories(root); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"home", "tmp"} {
+		info, err := os.Stat(filepath.Join(root, name))
+		if err != nil || !info.IsDir() {
+			t.Fatalf("missing build directory %s: %v", name, err)
+		}
+	}
+	file := filepath.Join(root, "home", "settings")
+	if err := os.WriteFile(file, []byte("keep"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := ensureBuildDirectories(root); err != nil {
+		t.Fatal(err)
+	}
+	if body, err := os.ReadFile(file); err != nil || string(body) != "keep" {
+		t.Fatalf("existing contents changed: %q %v", body, err)
+	}
+	conflict := t.TempDir()
+	if err := os.WriteFile(filepath.Join(conflict, "tmp"), []byte("file"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := ensureBuildDirectories(conflict); err == nil {
+		t.Fatal("conflicting temporary-directory file was accepted")
+	}
+}
+
 func TestPackageDeterminismAndMetadata(t *testing.T) {
 	root := t.TempDir()
 	stage := filepath.Join(root, "stage")
