@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-const version = "0.2.1-dev"
+const version = "0.2.2-dev"
 
 func main() {
 	code, err := dispatch(strings.TrimSuffix(strings.ToLower(filepath.Base(os.Args[0])), ".exe"), os.Args[1:])
