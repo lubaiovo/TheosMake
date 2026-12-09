@@ -212,6 +212,36 @@ func run(executable string, args []string, env []string) (int, error) {
 	return runWithNICAffinity(executable, args, env, false)
 }
 
+// managedJobVariable marks processes started inside a TheosMake build job.
+// The outermost helper (make, nic, exec) owns a kill-on-close Windows job;
+// every descendant inherits that job, so nested helpers such as the clang, ld
+// and rsync shims need not create, suspend and resume their own.
+const managedJobVariable = "THEOSMAKE_BUILD_JOB"
+
+func withManagedJobMarker(env []string) []string {
+	if env == nil {
+		env = os.Environ()
+	}
+	result := make([]string, 0, len(env)+1)
+	for _, entry := range env {
+		if name, _, _ := strings.Cut(entry, "="); !strings.EqualFold(name, managedJobVariable) {
+			result = append(result, entry)
+		}
+	}
+	return append(result, managedJobVariable+"=1")
+}
+
+func exitStatus(err error) (int, error) {
+	if err == nil {
+		return 0, nil
+	}
+	var exit *exec.ExitError
+	if errors.As(err, &exit) {
+		return exit.ExitCode(), nil
+	}
+	return 1, err
+}
+
 func runWithNICAffinity(executable string, args []string, env []string, nicAffinity bool) (int, error) {
 	cmd := exec.Command(executable, args...)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
@@ -223,6 +253,24 @@ func runWithNICAffinity(executable string, args []string, env []string, nicAffin
 	interrupt := make(chan os.Signal, 4)
 	signal.Notify(interrupt, os.Interrupt)
 	defer signal.Stop(interrupt)
+	if !nicAffinity && insideManagedJob() {
+		// Fast path for nested shims: the child joins the inherited job at
+		// creation, and the job owner terminates the whole tree on Ctrl+C.
+		if err := cmd.Start(); err != nil {
+			return 1, err
+		}
+		done := make(chan error, 1)
+		go func() { done <- cmd.Wait() }()
+		select {
+		case err := <-done:
+			return exitStatus(err)
+		case <-interrupt:
+			cmd.Process.Kill()
+			<-done
+			return 130, nil
+		}
+	}
+	cmd.Env = withManagedJobMarker(cmd.Env)
 	job, err := newProcessJob()
 	if err != nil {
 		return 1, err
@@ -258,14 +306,7 @@ func runWithNICAffinity(executable string, args []string, env []string, nicAffin
 		<-done
 		return 130, nil
 	}
-	if err == nil {
-		return 0, nil
-	}
-	var exit *exec.ExitError
-	if errors.As(err, &exit) {
-		return exit.ExitCode(), nil
-	}
-	return 1, err
+	return exitStatus(err)
 }
 
 func makeProject(args []string) (int, error) {

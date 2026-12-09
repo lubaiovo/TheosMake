@@ -4,6 +4,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"os/exec"
 	"syscall"
 	"unsafe"
@@ -37,6 +38,23 @@ var createJob = processKernel.NewProc("CreateJobObjectW")
 var setJob = processKernel.NewProc("SetInformationJobObject")
 var assignJob = processKernel.NewProc("AssignProcessToJobObject")
 var terminateJob = processKernel.NewProc("TerminateJobObject")
+var isProcessInJob = processKernel.NewProc("IsProcessInJob")
+
+// insideManagedJob reports whether an ancestor TheosMake helper already placed
+// this process in its kill-on-close job. Both the inherited marker and the
+// kernel's view must agree; the marker alone never skips job creation.
+func insideManagedJob() bool {
+	if os.Getenv(managedJobVariable) != "1" {
+		return false
+	}
+	current, err := syscall.GetCurrentProcess()
+	if err != nil {
+		return false
+	}
+	var inJob int32
+	ok, _, _ := isProcessInJob.Call(uintptr(current), 0, uintptr(unsafe.Pointer(&inJob)))
+	return ok != 0 && inJob != 0
+}
 
 // Suspend before the first user instruction, assign the process to its job,
 // then resume. Otherwise a fast child could spawn outside the job.

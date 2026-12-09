@@ -9,7 +9,9 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
+	"sync"
 )
 
 type runtimeFile struct {
@@ -20,6 +22,64 @@ type runtimeFile struct {
 type runtimeManifest struct {
 	Schema int           `json:"schema"`
 	Files  []runtimeFile `json:"files"`
+}
+
+// verifyManifestFile checks one entry and returns "" or an issue description.
+func verifyManifestFile(root string, entry runtimeFile) string {
+	path := filepath.Join(root, filepath.FromSlash(entry.Path))
+	info, err := os.Lstat(path)
+	if err != nil {
+		return entry.Path + ": missing"
+	}
+	if !info.Mode().IsRegular() || info.Size() != entry.Size {
+		return entry.Path + ": type/size mismatch"
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return entry.Path + ": " + err.Error()
+	}
+	h := sha256.New()
+	_, err = io.Copy(h, f)
+	f.Close()
+	if err != nil || !strings.EqualFold(hex.EncodeToString(h.Sum(nil)), entry.SHA256) {
+		return entry.Path + ": checksum mismatch"
+	}
+	return ""
+}
+
+// verifyManifestFiles hashes the runtime (about 20,000 files, roughly 1 GB)
+// with a bounded worker pool and reports issues in manifest order.
+func verifyManifestFiles(root string, files []runtimeFile, workers int) []string {
+	if workers < 1 {
+		workers = 1
+	}
+	if workers > 16 {
+		workers = 16 // Disk bandwidth, not CPU, bounds larger pools.
+	}
+	results := make([]string, len(files))
+	next := make(chan int)
+	var wg sync.WaitGroup
+	for w := 0; w < workers; w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := range next {
+				results[i] = verifyManifestFile(root, files[i])
+			}
+		}()
+	}
+	for i := range files {
+		next <- i
+	}
+	close(next)
+	wg.Wait()
+	issues := []string{}
+	for _, issue := range results {
+		if issue != "" {
+			issues = append(issues, issue)
+		}
+	}
+	return issues
 }
 
 func verifyRuntime(args []string) (int, error) {
@@ -38,40 +98,20 @@ func verifyRuntime(args []string) (int, error) {
 	if manifest.Schema != 1 || len(manifest.Files) == 0 {
 		return 1, errors.New("invalid runtime manifest")
 	}
-	issues := []string{}
 	seen := map[string]bool{}
 	for _, entry := range manifest.Files {
 		rel := filepath.FromSlash(entry.Path)
-		if filepath.IsAbs(rel) || filepath.VolumeName(rel) != "" || rel == ".." || strings.HasPrefix(filepath.Clean(rel), ".."+string(filepath.Separator)) {
+		clean := filepath.Clean(rel)
+		if filepath.IsAbs(rel) || filepath.VolumeName(rel) != "" || clean == ".." || strings.HasPrefix(clean, ".."+string(filepath.Separator)) {
 			return 1, fmt.Errorf("unsafe manifest path %q", entry.Path)
 		}
-		key := strings.ToLower(filepath.Clean(rel))
+		key := strings.ToLower(clean)
 		if seen[key] {
 			return 1, fmt.Errorf("duplicate manifest path %s", entry.Path)
 		}
 		seen[key] = true
-		path := filepath.Join(root, rel)
-		info, err := os.Lstat(path)
-		if err != nil {
-			issues = append(issues, entry.Path+": missing")
-			continue
-		}
-		if !info.Mode().IsRegular() || info.Size() != entry.Size {
-			issues = append(issues, entry.Path+": type/size mismatch")
-			continue
-		}
-		f, err := os.Open(path)
-		if err != nil {
-			issues = append(issues, entry.Path+": "+err.Error())
-			continue
-		}
-		h := sha256.New()
-		_, err = io.Copy(h, f)
-		f.Close()
-		if err != nil || !strings.EqualFold(hex.EncodeToString(h.Sum(nil)), entry.SHA256) {
-			issues = append(issues, entry.Path+": checksum mismatch")
-		}
 	}
+	issues := verifyManifestFiles(root, manifest.Files, runtime.NumCPU())
 	if len(args) > 0 && args[0] == "--json" {
 		err = printJSON(map[string]any{"checkedFiles": len(manifest.Files), "failures": issues})
 	} else {
