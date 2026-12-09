@@ -24,6 +24,9 @@ function Run-Native([string]$Name,[string]$Directory,[string]$Executable,[string
     }
     Push-Location $Directory
     try {
+        # Windows PowerShell 5.1 turns redirected native stderr into a terminating
+        # NativeCommandError under 'Stop'; exit codes are asserted explicitly below.
+        $ErrorActionPreference='Continue'
         $timer=[Diagnostics.Stopwatch]::StartNew()
         $lines=@(& $Executable @Arguments 2>&1 | ForEach-Object { $_.ToString() })
         $code=$LASTEXITCODE
@@ -74,7 +77,7 @@ try {
     # Reset future timestamp to avoid forcing all later rebuilds.
     [IO.File]::SetLastWriteTimeUtc($header,[DateTime]::UtcNow.AddSeconds(-1))
     $null=Run-Native 'tweak-package' $tweak $make @('package','FINALPACKAGE=1','COLOR=0','-j8')
-    $binary=Join-Path $tweak '.theos\obj\NativeHello.dylib'
+    $binary=Join-Path $tweak '.theos\obj\theosmake-standard\NativeHello.dylib'
     $macho=Run-Native 'tweak-macho' $project $helper @('inspect-macho',$binary) | ConvertFrom-Json
     $arch=$macho.architectures[0]
     Assert ($arch.cpu -eq 'CpuArm64' -and $arch.platform -eq 2 -and $arch.signed) 'Incorrect Mach-O platform or signature.'
@@ -104,7 +107,7 @@ try {
     & robocopy.exe (Join-Path $project 'examples\hello-tweak') $rootless /E /XD .theos packages /NFL /NDL /NJH /NJS /NP | Out-Null
     Assert ($LASTEXITCODE -lt 8) 'Copying rootless fixture failed.'
     $null=Run-Native 'rootless-package' $rootless $make @('package','THEOS_PACKAGE_SCHEME=rootless','FINALPACKAGE=1','COLOR=0','-j4')
-    $rootlessMachO=Run-Native 'rootless-macho' $rootless $helper @('inspect-macho',(Join-Path $rootless '.theos\obj\NativeHello.dylib')) | ConvertFrom-Json
+    $rootlessMachO=Run-Native 'rootless-macho' $rootless $helper @('inspect-macho',(Join-Path $rootless '.theos\obj\theosmake-standard\NativeHello.dylib')) | ConvertFrom-Json
     Assert ($rootlessMachO.architectures[0].libraries -contains '@rpath/CydiaSubstrate.framework/CydiaSubstrate') 'Rootless framework uses the wrong install name.'
     Assert ($rootlessMachO.architectures[0].rpaths -contains '/var/jb/Library/Frameworks') 'Rootless framework search path is missing.'
 

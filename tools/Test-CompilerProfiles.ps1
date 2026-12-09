@@ -57,8 +57,12 @@ try {
   foreach($case in $cases){
    [Environment]::SetEnvironmentVariable('THEOSMAKE_COMPILER',$case.env,'Process')
    $arguments=@('--no-print-directory',('SHELL='+$shell))+@($case.args)
+   # Windows PowerShell 5.1 raises redirected native stderr as a terminating
+   # error under 'Stop'; the invalid case expects make's error text and exit code.
+   $ErrorActionPreference='Continue'
    $output=@(& $make @arguments 2>&1 | ForEach-Object {"$_"})
    $code=$LASTEXITCODE
+   $ErrorActionPreference='Stop'
    if($null -eq $case.want){
     if($code -eq 0 -or ($output -join "`n") -notmatch 'THEOSMAKE_COMPILER must be'){throw "Invalid profile unexpectedly accepted: $output"}
    }elseif($code -ne 0 -or ($output -join "`n").Trim() -cne $case.want){throw "Profile case $($case.name) failed (exit $code): $output"}
