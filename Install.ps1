@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$RuntimeSource,
     [string]$Destination=(Join-Path $env:LOCALAPPDATA 'TheosMake'),
@@ -13,6 +13,40 @@ if (-not $RuntimeSource) { $RuntimeSource=Join-Path $PSScriptRoot 'runtime' }
 function Restore-Environment([string]$Name,$Value) {
     if ($null -eq $Value) { [Environment]::SetEnvironmentVariable($Name,[NullString]::Value,'User') }
     else { [Environment]::SetEnvironmentVariable($Name,[string]$Value,'User') }
+}
+# The user Path is normally REG_EXPAND_SZ with entries such as
+# %USERPROFILE%\AppData\Local\Microsoft\WindowsApps. [Environment]::GetEnvironmentVariable
+# returns it expanded, and writing that back hard-codes every variable, so the
+# raw value and its registry type are read and written directly.
+function Get-UserPathRaw {
+    $key=[Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment',$false)
+    if($null -eq $key){return [pscustomobject]@{Value=$null;Kind=$null}}
+    try {
+        $value=$key.GetValue('Path',$null,[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+        $kind=if($null -ne $value){$key.GetValueKind('Path')}else{$null}
+        return [pscustomobject]@{Value=$value;Kind=$kind}
+    } finally {$key.Dispose()}
+}
+function Set-UserPathRaw($Value,$Kind) {
+    $key=[Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
+    try {
+        if($null -eq $Value){$key.DeleteValue('Path',$false);return}
+        if($Kind -ne [Microsoft.Win32.RegistryValueKind]::String){$Kind=[Microsoft.Win32.RegistryValueKind]::ExpandString}
+        $key.SetValue('Path',[string]$Value,$Kind)
+    } finally {$key.Dispose()}
+}
+function Get-UserPathWithShimFirst($Raw,[string]$Shim) {
+    # Compare expanded forms so an existing %VAR%-based spelling of the shim is
+    # also recognised, but keep every other entry exactly as written.
+    $entries=@(([string]$Raw.Value) -split ';' | Where-Object { $_ -and [Environment]::ExpandEnvironmentVariables($_).TrimEnd('\') -ine $Shim })
+    return (@($Shim)+$entries) -join ';'
+}
+function Send-EnvironmentChange {
+    if(-not ('TheosMake.EnvironmentNotification' -as [type])){
+        Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; namespace TheosMake { public static class EnvironmentNotification { [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr h,uint m,IntPtr w,string l,uint f,uint t,out IntPtr r); } }'
+    }
+    $notification=[IntPtr]::Zero
+    [TheosMake.EnvironmentNotification]::SendMessageTimeout([IntPtr]0xffff,0x1a,[IntPtr]::Zero,'Environment',2,3000,[ref]$notification)|Out-Null
 }
 function Get-InstallSettingsShortcutPlan([string]$PrimaryPath,[string]$NewVersion) {
     $plan=[pscustomobject]@{Path=$PrimaryPath;PreviousBytes=$null;ReusesExisting=$false;WriteAttempted=$false}
@@ -86,7 +120,7 @@ function Register-ExistingInstallation([string]$Root,[string]$Version,[string]$D
     $owner=[Text.Encoding]::UTF8.GetString($before).TrimStart([char]0xfeff)|ConvertFrom-Json
     if($owner.schema -ne 1 -or $owner.destination -ine $Root){throw 'Existing ownership marker does not match installation.'}
     if(-not $ManageEnvironment -and -not $DesiredShortcut){return}
-    $userPath=[Environment]::GetEnvironmentVariable('Path','User')
+    $userPath=Get-UserPathRaw
     $userTheos=[Environment]::GetEnvironmentVariable('THEOS','User')
     $userHome=[Environment]::GetEnvironmentVariable('THEOSMAKE_HOME','User')
     $processPath=$env:PATH
@@ -135,8 +169,7 @@ function Register-ExistingInstallation([string]$Root,[string]$Version,[string]$D
             }
             $environmentAttempted=$true
             $shim=Join-Path $Root 'shims'
-            $entries=@($userPath -split ';'|Where-Object {$_ -and $_.TrimEnd('\') -ine $shim})
-            [Environment]::SetEnvironmentVariable('Path',(@($shim)+$entries -join ';'),'User')
+            Set-UserPathRaw (Get-UserPathWithShimFirst $userPath $shim) $userPath.Kind
             [Environment]::SetEnvironmentVariable('THEOSMAKE_HOME',$Root,'User')
             [Environment]::SetEnvironmentVariable('THEOS',(Join-Path $Root 'theos').Replace('\','/'),'User')
             $env:PATH=$shim+';'+$env:PATH
@@ -147,13 +180,7 @@ function Register-ExistingInstallation([string]$Root,[string]$Version,[string]$D
         if([Convert]::ToBase64String([IO.File]::ReadAllBytes($ownerPath)) -cne [Convert]::ToBase64String($before)){throw 'Installation ownership changed while registering.'}
         $markerAttempted=$true
         [IO.File]::WriteAllText($ownerPath,($owner|ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
-        if($ManageEnvironment){
-            if(-not ('TheosMake.EnvironmentNotification' -as [type])){
-                Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; namespace TheosMake { public static class EnvironmentNotification { [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr h,uint m,IntPtr w,string l,uint f,uint t,out IntPtr r); } }'
-            }
-            $notification=[IntPtr]::Zero
-            [TheosMake.EnvironmentNotification]::SendMessageTimeout([IntPtr]0xffff,0x1a,[IntPtr]::Zero,'Environment',2,3000,[ref]$notification)|Out-Null
-        }
+        if($ManageEnvironment){Send-EnvironmentChange}
         Write-Host "Registered existing TheosMake: $Root"
         if($plan){Write-Host "Desktop settings: $($plan.Path)"}
     } catch {
@@ -168,12 +195,13 @@ function Register-ExistingInstallation([string]$Root,[string]$Version,[string]$D
         try {Restore-InstallSettingsShortcut $plan}
         catch {Write-Warning ('Could not restore settings shortcut: '+$_.Exception.Message)}
         if($environmentAttempted){
-            try {Restore-Environment 'Path' $userPath} catch {Write-Warning ('Could not restore PATH: '+$_.Exception.Message)}
+            try {Set-UserPathRaw $userPath.Value $userPath.Kind} catch {Write-Warning ('Could not restore PATH: '+$_.Exception.Message)}
             try {Restore-Environment 'THEOS' $userTheos} catch {Write-Warning ('Could not restore THEOS: '+$_.Exception.Message)}
             try {Restore-Environment 'THEOSMAKE_HOME' $userHome} catch {Write-Warning ('Could not restore THEOSMAKE_HOME: '+$_.Exception.Message)}
             $env:PATH=$processPath
             $env:THEOS=$processTheos
             $env:THEOSMAKE_HOME=$processHome
+            try {Send-EnvironmentChange} catch {Write-Warning ('Could not broadcast the restored environment: '+$_.Exception.Message)}
         }
         throw $registrationFailure
     }
@@ -228,7 +256,7 @@ if (Test-Path -LiteralPath $destinationPath) {
 $parent=Split-Path $destinationPath -Parent
 New-Item -ItemType Directory -Path $parent -Force | Out-Null
 $stage=$destinationPath+'.install-'+[Guid]::NewGuid().ToString('N')
-$originalUserPath=[Environment]::GetEnvironmentVariable('Path','User')
+$originalUserPath=Get-UserPathRaw
 $originalUserTheos=[Environment]::GetEnvironmentVariable('THEOS','User')
 $originalUserHome=[Environment]::GetEnvironmentVariable('THEOSMAKE_HOME','User')
 $originalProcessPath=$env:PATH
@@ -275,19 +303,14 @@ try {
     if (-not $NoEnvironment) {
         $environmentStarted=$true
         $shim=Join-Path $destinationPath 'shims'
-        $oldPath=[Environment]::GetEnvironmentVariable('Path','User')
-        $entries=@($oldPath -split ';' | Where-Object { $_ -and $_.TrimEnd('\') -ine $shim })
-        [Environment]::SetEnvironmentVariable('Path',(@($shim)+$entries -join ';'),'User')
+        $oldPath=Get-UserPathRaw
+        Set-UserPathRaw (Get-UserPathWithShimFirst $oldPath $shim) $oldPath.Kind
         [Environment]::SetEnvironmentVariable('THEOSMAKE_HOME',$destinationPath,'User')
         [Environment]::SetEnvironmentVariable('THEOS',(Join-Path $destinationPath 'theos').Replace('\','/'),'User')
         $env:PATH=$shim+';'+$env:PATH
         $env:THEOSMAKE_HOME=$destinationPath
         $env:THEOS=(Join-Path $destinationPath 'theos').Replace('\','/')
-        if (-not ('TheosMake.EnvironmentNotification' -as [type])) {
-            Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; namespace TheosMake { public static class EnvironmentNotification { [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr h,uint m,IntPtr w,string l,uint f,uint t,out IntPtr r); } }'
-        }
-        $notification=[IntPtr]::Zero
-        [TheosMake.EnvironmentNotification]::SendMessageTimeout([IntPtr]0xffff,0x1a,[IntPtr]::Zero,'Environment',2,3000,[ref]$notification) | Out-Null
+        Send-EnvironmentChange
     }
     Write-Host "Installed TheosMake: $destinationPath"
     Write-Host 'Open a new terminal, then cd to a Theos project and run make.'
@@ -296,12 +319,13 @@ try {
     try { Restore-InstallSettingsShortcut $shortcutPlan }
     catch { Write-Warning ('Could not restore the settings shortcut during rollback: '+$_.Exception.Message) }
     if ($environmentStarted) {
-        Restore-Environment 'Path' $originalUserPath
+        Set-UserPathRaw $originalUserPath.Value $originalUserPath.Kind
         Restore-Environment 'THEOS' $originalUserTheos
         Restore-Environment 'THEOSMAKE_HOME' $originalUserHome
         $env:PATH=$originalProcessPath
         $env:THEOS=$originalProcessTheos
         $env:THEOSMAKE_HOME=$originalProcessHome
+        try { Send-EnvironmentChange } catch { Write-Warning ('Could not broadcast the restored environment: '+$_.Exception.Message) }
     }
     if (Test-Path -LiteralPath $stage) {
         $checked=[IO.Path]::GetFullPath($stage)

@@ -56,6 +56,9 @@ TARGET_CC := $(THEOSMAKE_HOME)/bin/clang.exe
 TARGET_CXX := $(THEOSMAKE_HOME)/bin/clang++.exe
 TARGET_LD := $(THEOSMAKE_HOME)/bin/clang.exe
 KEEP_LOGOS_INTERMEDIATES ?= 1
+# make show: no cygpath here; the helper resolves the package path and opens Explorer.
+_THEOS_PLATFORM_SHOW_IN_FILE_MANAGER := "$(THEOSMAKE_HOME)/bin/theosmake.exe" show-in-explorer
+_THEOS_PLATFORM_SHOW_IN_FILE_MANAGER_PATH_TRANSLATOR :=
 '@
 Write-LF $platform ([IO.File]::ReadAllText($platform)+$native+"`n")
 $tail=Join-Path $theos 'makefiles\targets\_common\darwin_tail.mk'

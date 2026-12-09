@@ -100,6 +100,8 @@ func dispatch(name string, args []string) (int, error) {
 		return 0, optimizePlists(args[1:])
 	case "staging-size":
 		return 0, stagingSize(args[1:])
+	case "show-in-explorer":
+		return showInExplorer(args[1:])
 	case "jobs":
 		printConfiguredJobs()
 		return 0, nil
@@ -136,6 +138,7 @@ func usage() {
   theosmake inspect-deb FILE     validate and list a gzip-compressed Debian archive
   theosmake pack-deb -b DIR OUT  create a real Debian package
   theosmake jobs                print configured parallel job count
+  theosmake show-in-explorer F  select a built package in Explorer (make show)
   theosmake compiler [NAME]     show or set standard, hikari or ollvm
   theosmake settings            open native Windows build settings
   theosmake nic [arguments]     create a project; --list lists templates

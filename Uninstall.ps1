@@ -29,9 +29,23 @@ if ($state.PSObject.Properties['desktopShortcut'] -and $state.desktopShortcut -a
 } catch { Write-Warning ('Could not remove the settings shortcut: '+$_.Exception.Message) }
 if ($state.environmentManaged) {
     $shim=Join-Path $root 'shims'
-    $path=[Environment]::GetEnvironmentVariable('Path','User')
-    $entries=@($path -split ';' | Where-Object { $_ -and $_.TrimEnd('\') -ine $shim })
-    [Environment]::SetEnvironmentVariable('Path',($entries -join ';'),'User')
+    # Read and write the raw REG_EXPAND_SZ value: the expanded form returned by
+    # [Environment]::GetEnvironmentVariable would hard-code %USERPROFILE% and similar entries.
+    $key=[Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
+    try {
+        $path=$key.GetValue('Path',$null,[Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+        if ($null -ne $path) {
+            $kind=$key.GetValueKind('Path')
+            if ($kind -ne [Microsoft.Win32.RegistryValueKind]::String) { $kind=[Microsoft.Win32.RegistryValueKind]::ExpandString }
+            $entries=@(([string]$path) -split ';' | Where-Object { $_ -and [Environment]::ExpandEnvironmentVariables($_).TrimEnd('\') -ine $shim })
+            $key.SetValue('Path',($entries -join ';'),$kind)
+        }
+    } finally { $key.Dispose() }
+    if (-not ('TheosMake.EnvironmentNotification' -as [type])) {
+        Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; namespace TheosMake { public static class EnvironmentNotification { [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr h,uint m,IntPtr w,string l,uint f,uint t,out IntPtr r); } }'
+    }
+    $notification=[IntPtr]::Zero
+    [TheosMake.EnvironmentNotification]::SendMessageTimeout([IntPtr]0xffff,0x1a,[IntPtr]::Zero,'Environment',2,3000,[ref]$notification) | Out-Null
     if ([Environment]::GetEnvironmentVariable('THEOSMAKE_HOME','User') -ieq $root) { Restore-Environment 'THEOSMAKE_HOME' $state.previousHome 'User' }
     if ([Environment]::GetEnvironmentVariable('THEOS','User') -ieq (Join-Path $root 'theos').Replace('\','/')) { Restore-Environment 'THEOS' $state.previousTheos 'User' }
     $env:PATH=(@($env:PATH -split ';' | Where-Object { $_ -and $_.TrimEnd('\') -ine $shim }) -join ';')
