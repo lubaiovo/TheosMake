@@ -93,6 +93,36 @@ func packageMode(name string, info os.FileInfo, path string) int64 {
 	return 0644
 }
 
+// debSymlinkTarget converts a symlink target read on Windows into the POSIX
+// form stored in a Debian archive. os.Symlink on Windows rewrites '/' to '\'
+// in the stored target, so os.Readlink returns backslashes that would be
+// literal filename characters on iOS. Targets that only make sense on the
+// build host (drive letters, UNC or NT object paths) cannot be packaged.
+func debSymlinkTarget(target string) (string, error) {
+	if target == "" {
+		return "", errors.New("symlink has an empty target")
+	}
+	if strings.HasPrefix(target, `\??\`) || strings.HasPrefix(target, `\\`) || strings.HasPrefix(target, "//") || filepath.VolumeName(target) != "" {
+		return "", fmt.Errorf("symlink target %q is a Windows host path; use a relative target or a device path such as /var/jb/usr/lib", target)
+	}
+	return strings.ReplaceAll(target, `\`, "/"), nil
+}
+
+// unsafeArchivePath reports whether a tar member name could escape the
+// extraction root: an absolute name or any ".." path component.
+func unsafeArchivePath(name string) bool {
+	clean := strings.TrimPrefix(name, "./")
+	if strings.HasPrefix(clean, "/") {
+		return true
+	}
+	for _, part := range strings.Split(clean, "/") {
+		if part == ".." {
+			return true
+		}
+	}
+	return false
+}
+
 func archiveTree(stage string, control bool, level int, epoch *time.Time, modes map[string]string) (string, error) {
 	f, err := os.CreateTemp("", "theosmake-archive-*.tar.gz")
 	if err != nil {
@@ -138,6 +168,9 @@ func archiveTree(stage string, control bool, level int, epoch *time.Time, modes 
 			link, err = os.Readlink(path)
 			if err != nil {
 				return err
+			}
+			if link, err = debSymlinkTarget(link); err != nil {
+				return fmt.Errorf("%s: %w", filepath.ToSlash(rel), err)
 			}
 		}
 		h, err := tar.FileInfoHeader(info, link)
@@ -395,9 +428,13 @@ func inspectDeb(args []string) (int, error) {
 					return 1, err
 				}
 				clean := strings.TrimPrefix(entry.Name, "./")
-				if strings.HasPrefix(clean, "/") || clean == ".." || strings.HasPrefix(clean, "../") {
+				if unsafeArchivePath(entry.Name) {
 					gz.Close()
-					return 1, errors.New("unsafe tar path")
+					return 1, fmt.Errorf("unsafe tar path %q", entry.Name)
+				}
+				if entry.Typeflag == tar.TypeSymlink && strings.Contains(entry.Linkname, `\`) {
+					gz.Close()
+					return 1, fmt.Errorf("symlink %q has a Windows-style target %q", entry.Name, entry.Linkname)
 				}
 				entries[name] = append(entries[name], debEntry{entry.Name, fmt.Sprintf("%04o", entry.Mode), entry.Uid, entry.Gid, entry.Typeflag, entry.Linkname, entry.Size})
 				if name == "control.tar.gz" && clean == "control" {
