@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference='Stop'
 $RuntimeDirectory=[IO.Path]::GetFullPath($RuntimeDirectory)
 $project=Split-Path $PSScriptRoot -Parent
-$go=if($GoExecutable){(Resolve-Path -LiteralPath $GoExecutable).Path}else{Join-Path $project '.work\tooling\go\bin\go.exe'}
+$go=if($GoExecutable){(Resolve-Path -LiteralPath $GoExecutable).Path}else{Join-Path $project '..\..\.work\toolchain\go1.27.4\go\bin\go.exe'}
 if (-not (Test-Path -LiteralPath $go)) { $go=(Get-Command go -ErrorAction Stop).Source }
 if($WindresExecutable){$WindresExecutable=(Resolve-Path -LiteralPath $WindresExecutable).Path}
 Push-Location $project

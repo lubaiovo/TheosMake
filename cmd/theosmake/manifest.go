@@ -110,8 +110,8 @@ func verifyRuntime(args []string) (int, error) {
 	if err != nil {
 		return 1, fmt.Errorf("runtime manifest: %w", err)
 	}
-	component, err := readManifest(filepath.Join(root, filepath.FromSlash(swiftComponentManifest)))
-	if err == nil {
+	component, componentErr := readManifest(filepath.Join(root, filepath.FromSlash(swiftComponentManifest)))
+	if componentErr == nil {
 		for _, entry := range component.Files {
 			// Checked before the prefix, which would hide an absolute path.
 			if !filepath.IsLocal(filepath.FromSlash(entry.Path)) {
@@ -120,8 +120,8 @@ func verifyRuntime(args []string) (int, error) {
 			entry.Path = "toolchains/swift/" + entry.Path
 			manifest.Files = append(manifest.Files, entry)
 		}
-	} else if !errors.Is(err, os.ErrNotExist) {
-		return 1, fmt.Errorf("Swift component manifest: %w", err)
+	} else if !errors.Is(componentErr, os.ErrNotExist) {
+		return 1, fmt.Errorf("Swift component manifest: %w", componentErr)
 	}
 	seen := map[string]bool{}
 	for _, entry := range manifest.Files {
