@@ -63,8 +63,11 @@ function Run-Case(
  $info.Environment['THEOSMAKE_SETTINGS']=$settings
  foreach($key in $EnvironmentOverrides.Keys){$info.Environment[$key]=[string]$EnvironmentOverrides[$key]}
  $goal=if($Recursive){'recursive'}else{'probe'}
- foreach($arg in @($goal,'COLOR=0')+$Options){$info.ArgumentList.Add($arg)}
- $command=[ordered]@{name=$Name;executable=$make;workingDirectory=$fixture;arguments=@($info.ArgumentList);environmentOverrides=$EnvironmentOverrides;clearedEnvironment=$cleared;settings=$Content;settingsMissing=[bool]$Missing;recordedBeforeStart=$true}
+ # ArgumentList does not exist in Windows PowerShell 5.1; these arguments need no quoting.
+ $arguments=@($goal,'COLOR=0')+$Options
+ if($arguments -match '[\s"]'){throw 'Unexpected argument requiring quotes'}
+ $info.Arguments=$arguments -join ' '
+ $command=[ordered]@{name=$Name;executable=$make;workingDirectory=$fixture;arguments=$arguments;environmentOverrides=$EnvironmentOverrides;clearedEnvironment=$cleared;settings=$Content;settingsMissing=[bool]$Missing;recordedBeforeStart=$true}
  Write-ParallelJSON (Join-Path $folder 'command-before-start.json') $command
  $process=[Diagnostics.Process]::new();$process.StartInfo=$info
  $watch=[Diagnostics.Stopwatch]::new()

@@ -28,6 +28,15 @@ func TestBuildJobsReplaceStaleEnvironment(t *testing.T) {
 	if len(got) != 2 || got[0] != "A=1" || !strings.HasPrefix(got[1], "THEOSMAKE_JOBS=") || strings.HasSuffix(got[1], "=999") {
 		t.Fatalf("unexpected environment %v", got)
 	}
+	if err := os.MkdirAll(filepath.Dir(os.Getenv("THEOSMAKE_SETTINGS")), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(os.Getenv("THEOSMAKE_SETTINGS"), []byte("{broken"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if got := withBuildJobs([]string{"A=1", "THEOSMAKE_JOBS=999"}); len(got) != 1 {
+		t.Fatalf("invalid settings were exported: %v", got)
+	}
 }
 
 func TestPackageVersionIgnoresLeftoverLockAndSerializes(t *testing.T) {

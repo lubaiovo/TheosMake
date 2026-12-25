@@ -182,5 +182,11 @@ func withBuildJobs(environment []string) []string {
 			result = append(result, entry)
 		}
 	}
-	return append(result, buildJobsVariable+"="+strconv.Itoa(currentJobs()))
+	settings, err := readUserSettings()
+	if err != nil {
+		// Left unset, the makefiles ask "theosmake jobs" only if they need the
+		// default, so an explicit -j never warns about unused settings.
+		return result
+	}
+	return append(result, buildJobsVariable+"="+strconv.Itoa(configuredJobs(settings, runtime.NumCPU())))
 }
