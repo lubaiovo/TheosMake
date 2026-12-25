@@ -104,8 +104,11 @@ def main() -> None:
         raise SystemExit("Commit the sources first, so the release names the code it was built from.")
     helper, settings = PROJECT / "build/theosmake.exe", PROJECT / "build/theosmake-settings.exe"
     reported = subprocess.check_output([str(helper), "version"], text=True).split()[-1]
-    if reported.removesuffix("-dev") != args.version:
+    if reported != args.version:
         raise SystemExit(f"build/theosmake.exe is {reported}; run Build-Helpers.ps1 for {args.version}.")
+    newest = max(p.stat().st_mtime for p in (PROJECT / "cmd").rglob("*") if p.is_file() and p.suffix != ".syso")
+    if min(helper.stat().st_mtime, settings.stat().st_mtime) < newest:
+        raise SystemExit("The helpers are older than cmd/; run Build-Helpers.ps1 again.")
 
     print("Checking the base payload...", flush=True)
     source = base / "runtime"

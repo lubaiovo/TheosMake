@@ -61,7 +61,7 @@ func TestVerifyRuntimeWithOptionalSwift(t *testing.T) {
 			t.Fatalf("%s: code %d, error %v", label, code, err)
 		}
 	}
-	manifest("runtime-manifest.json", write("bin/a.exe", "a"))
+	manifest("runtime-manifest.json", write("bin/a.exe", "a"), write("theos/makefiles/common.mk", "rules"))
 	check("without Swift", 0, false)
 	entry := write("toolchains/swift/toolchain/b.exe", "b")
 	entry.Path = "toolchain/b.exe"
