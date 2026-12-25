@@ -40,14 +40,16 @@ TARGET = iphone:clang:latest:14.0
 
 - Windows 原生运行，支持多核并行编译。
 - 支持 arm64、iOS 14+ arm64e、Logos、DEB / IPA 打包和签名。
-- 内置 Swift 6.1.2，支持 Swift 与 C / Objective-C 混合编译、Foundation 和 UIKit。
+- 支持 Swift 6.1.2，可与 C / Objective-C 混合编译，支持 Foundation 和 UIKit。
 - 支持中文及带空格的项目路径，保留 Theos 构建输出。
 - 内置原生 SSH：设置 `THEOS_DEVICE_IP` 后运行 `theosmake ssh`。
 - `theosmake doctor` 检查环境，`nic` 创建项目。
 
 ## Swift
 
-运行环境 **0.2.1** 起可直接在 Theos Makefile 中添加 `.swift` 文件：
+运行环境 0.2.1 和 0.2.2 内置 Swift；**0.2.3** 起它是可选组件，在管理器的 **编译器** 页面点击 **安装 Swift**。从旧版本更新时会自动保留。
+
+安装后可直接在 Theos Makefile 中添加 `.swift` 文件：
 
 ```make
 TARGET := iphone:clang:16.5:14.0

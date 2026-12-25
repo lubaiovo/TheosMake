@@ -1,6 +1,6 @@
 # Swift
 
-TheosMake 运行环境 0.2.1 内置 Swift 6.1.2 Windows 工具链。使用原生 Windows 进程交叉编译 iOS，日常命令仍是 `make` 和 `make package`。
+TheosMake 使用 Swift 6.1.2 Windows 工具链。运行环境 0.2.1 和 0.2.2 内置它；0.2.3 起是可选组件，在管理器的 **编译器** 页面安装，或运行 `TheosMake-Manager-0.3.1.exe --install-swift`。使用原生 Windows 进程交叉编译 iOS，日常命令仍是 `make` 和 `make package`。
 
 ## 工程配置
 
@@ -34,7 +34,7 @@ make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
 
 ## 编译器与目标
 
-- 随包配置：Swift 6.1.2、iPhoneOS16.5.sdk、iOS 14.0 起。
+- 配置：Swift 6.1.2、iPhoneOS16.5.sdk、iOS 14.0 起。
 - `ARCHS = arm64 arm64e` 生成双架构产物，arm64e 使用 iOS 14+ ABI。
 - 支持 Swift 标准库、Foundation、UIKit、C / Objective-C 互调。
 - Hikari / OLLVM 处理工程中的 Clang 源文件；Swift 文件由 Swift 编译器处理，两者共同链接。

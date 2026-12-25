@@ -43,7 +43,9 @@ if($detected.detection.status -eq 'ready' -and $matchingDestination -and ([versi
     Write-Host ('Already installed: '+$detected.detection.destination)
     return
 }
-$arguments=@('--install','--no-desktop-shortcut')
+# An upgrade carries the optional compilers and Swift over from the old version.
+$mode=if($detected.detection.status -in @('ready','registration')){'--upgrade'}else{'--install'}
+$arguments=@($mode,'--no-desktop-shortcut')
 if(-not $Destination -and $detected.detection.status -eq 'registration' -and ($detected.detection.version -replace '-dev$','') -eq $release.runtimeVersion){$Destination=$detected.detection.destination}
 if(-not $Destination){
     $base=$env:LOCALAPPDATA

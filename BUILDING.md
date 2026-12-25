@@ -71,10 +71,21 @@ Swift 版本、官方 Windows 下载地址与校验值记录在 `native/swift-su
 
 Swift 使用随环境携带的 iPhoneOS SDK；默认目标是 iOS 14.0，支持 arm64 和 arm64e。架构由工程的 `ARCHS` 指定。
 
+## 打包
+
+先提交源码并运行 `Build-Helpers.ps1`，再以上一个版本解压后的环境 ZIP 为基础打包：
+
+```powershell
+python tools/Package-Release.py --base C:\Build\TheosMake-Runtime-0.2.2 --version 0.2.3 --output C:\Build\release-0.2.3
+```
+
+脚本先按清单核对基础包，只读不改；随后换入当前的辅助程序、安装脚本和 Theos 规则，生成运行环境 ZIP、独立的 Swift 组件 ZIP，以及记录大小、SHA-256 和源码提交的 `release.json`。源码未提交、辅助程序版本不符或早于源码时会拒绝打包。
+
 ## 验证
 
 ```powershell
 .\tools\Test-Integration.ps1 -RuntimeDirectory C:\Build\TheosMakeRuntime -GoExecutable C:\Go\bin\go.exe
+.\tools\Test-MakeSpeed.ps1 -RuntimeDirectory C:\Build\TheosMakeRuntime
 .\tools\Test-IpaPackage.ps1 -RuntimeDirectory C:\Build\TheosMakeRuntime
 python tools/Test-Swift.py --runtime C:\Build\TheosMakeRuntime --output C:\Build\SwiftTests
 ```
