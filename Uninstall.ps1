@@ -27,6 +27,10 @@ if ($state.PSObject.Properties['desktopShortcut'] -and $state.desktopShortcut -a
     }
 }
 } catch { Write-Warning ('Could not remove the settings shortcut: '+$_.Exception.Message) }
+# The previous version may have been removed since; never point back to it.
+foreach ($name in @('previousHome','previousTheos')) {
+    if ($state.PSObject.Properties[$name] -and $state.$name -and -not (Test-Path -LiteralPath $state.$name -PathType Container)) { $state.$name=$null }
+}
 if ($state.environmentManaged) {
     $shim=Join-Path $root 'shims'
     # Read and write the raw REG_EXPAND_SZ value: the expanded form returned by

@@ -5,7 +5,10 @@ param(
     [string]$SdkPath,
     [switch]$NoEnvironment,
     [switch]$NoDesktopShortcut=$true,
-    [string]$DesktopDirectory
+    [string]$DesktopDirectory,
+    # The manager owns its extracted temporary runtime and lets it be moved
+    # into place; without this switch the source is copied and left unchanged.
+    [switch]$MoveSource
 )
 $ErrorActionPreference='Stop'
 if (-not $RuntimeSource) { $RuntimeSource=Join-Path $PSScriptRoot 'runtime' }
@@ -40,6 +43,17 @@ function Get-UserPathWithShimFirst($Raw,[string]$Shim) {
     # also recognised, but keep every other entry exactly as written.
     $entries=@(([string]$Raw.Value) -split ';' | Where-Object { $_ -and [Environment]::ExpandEnvironmentVariables($_).TrimEnd('\') -ine $Shim })
     return (@($Shim)+$entries) -join ';'
+}
+function Move-RuntimeSource([string]$Source,[string]$Target) {
+    # A rename needs one volume and no open handles. Antivirus scanners often
+    # hold freshly extracted programs for a moment, so retry before copying.
+    if([IO.Path]::GetPathRoot($Source) -ine [IO.Path]::GetPathRoot($Target)){return $false}
+    if((Get-Item -LiteralPath $Source).Attributes -band [IO.FileAttributes]::ReparsePoint){return $false}
+    for($attempt=0;$attempt -lt 10;$attempt++){
+        try {[IO.Directory]::Move($Source,$Target);return $true}
+        catch [IO.IOException],[UnauthorizedAccessException] {Start-Sleep -Milliseconds 300}
+    }
+    return $false
 }
 function Send-EnvironmentChange {
     if(-not ('TheosMake.EnvironmentNotification' -as [type])){
@@ -235,10 +249,6 @@ if ($SdkPath) {
 } elseif (-not $availableSdks.Count) {
     throw 'This runtime does not contain an Apple SDK. Supply -SdkPath with your own Windows-ready iPhoneOS<version>.sdk directory.'
 }
-if (Test-Path -LiteralPath (Join-Path $sourcePath 'runtime-manifest.json')) {
-    & (Join-Path $sourcePath 'shims\theosmake.exe') verify-runtime
-    if ($LASTEXITCODE -ne 0) { throw 'Source runtime is incomplete or modified.' }
-}
 if ($sourcePath -eq $destinationPath -or $sourcePath.StartsWith($destinationPath+'\',[StringComparison]::OrdinalIgnoreCase) -or $destinationPath.StartsWith($sourcePath+'\',[StringComparison]::OrdinalIgnoreCase)) { throw 'Source and destination must be separate, non-overlapping directories.' }
 if (Test-Path -LiteralPath $destinationPath) {
     if ((Get-Item -LiteralPath $destinationPath).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Installation destination cannot be a reparse point.' }
@@ -270,14 +280,16 @@ if ($shortcutPath -and (Test-Path -LiteralPath $shortcutPath)) {
 } elseif($shortcutPath) {
     $shortcutPlan=Get-InstallSettingsShortcutPlan $shortcutPath $sourceRuntimeInfo.version
 }
-New-Item -ItemType Directory -Path $stage | Out-Null
 try {
-    & robocopy.exe $sourcePath $stage /E /NFL /NDL /NJH /NJS /NP | Out-Null
-    if ($LASTEXITCODE -ge 8) { throw 'Runtime copy failed.' }
+    if (-not ($MoveSource -and (Move-RuntimeSource $sourcePath $stage))) {
+        New-Item -ItemType Directory -Path $stage -Force | Out-Null
+        & robocopy.exe $sourcePath $stage /E /MT:8 /NFL /NDL /NJH /NJS /NP | Out-Null
+        if ($LASTEXITCODE -ge 8) { throw 'Runtime copy failed.' }
+    }
     foreach($directory in @('home','tmp')) {
         New-Item -ItemType Directory -Path (Join-Path $stage $directory) -Force | Out-Null
     }
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Uninstall.ps1') -Destination (Join-Path $stage 'Uninstall.ps1')
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Uninstall.ps1') -Destination (Join-Path $stage 'Uninstall.ps1') -Force
     if ($sdkToCopy) {
         & robocopy.exe $sdkToCopy (Join-Path $stage ('theos\sdks\'+(Split-Path $sdkToCopy -Leaf))) /E /NFL /NDL /NJH /NJS /NP | Out-Null
         if ($LASTEXITCODE -ge 8) { throw 'Copying the supplied SDK failed.' }
@@ -285,12 +297,14 @@ try {
     $oldHome=$env:THEOSMAKE_HOME
     try {
         $env:THEOSMAKE_HOME=$stage
-        & (Join-Path $stage 'shims\theosmake.exe') doctor
-        if ($LASTEXITCODE -ne 0) { throw 'Installation failed its runtime check.' }
+        # One pass over the installed files covers both a damaged source and a
+        # failed copy, before any other bundled program is started.
         if (Test-Path -LiteralPath (Join-Path $stage 'runtime-manifest.json')) {
             & (Join-Path $stage 'shims\theosmake.exe') verify-runtime
-            if ($LASTEXITCODE -ne 0) { throw 'Installation copy failed its checksum verification.' }
+            if ($LASTEXITCODE -ne 0) { throw 'The runtime is incomplete or modified; checksum verification failed.' }
         }
+        & (Join-Path $stage 'shims\theosmake.exe') doctor
+        if ($LASTEXITCODE -ne 0) { throw 'Installation failed its runtime check.' }
     } finally { $env:THEOSMAKE_HOME=$oldHome }
     $shortcutTarget=Join-Path $destinationPath 'shims/theosmake-settings.exe'
     $state=[ordered]@{schema=1;destination=$destinationPath;installedUtc=[DateTime]::UtcNow.ToString('o');environmentManaged=(-not $NoEnvironment);previousTheos=[Environment]::GetEnvironmentVariable('THEOS','User');previousHome=[Environment]::GetEnvironmentVariable('THEOSMAKE_HOME','User');desktopShortcut=$shortcutPath;desktopShortcutTarget=$shortcutTarget}
