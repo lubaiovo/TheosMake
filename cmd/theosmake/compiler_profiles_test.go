@@ -82,7 +82,11 @@ func TestCompilerProfileCommandPlan(t *testing.T) {
 				t.Fatal("mutated caller arguments")
 			}
 			if profile == "standard" {
-				if !reflect.DeepEqual(got, args) || !strings.Contains(compilerExecutable(root, driver, profile), "toolchain") {
+				want := args
+				if driver == "clang++" {
+					want = append([]string{"--driver-mode=g++"}, args...)
+				}
+				if !reflect.DeepEqual(got, want) || !strings.HasSuffix(compilerExecutable(root, driver, profile), filepath.Join("iphone", "bin", "clang.exe")) {
 					t.Fatalf("standard command changed: %v", got)
 				}
 				continue

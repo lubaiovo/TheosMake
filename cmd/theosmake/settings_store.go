@@ -8,6 +8,8 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strconv"
+	"strings"
 )
 
 type userSettings struct {
@@ -157,13 +159,28 @@ func configuredJobs(settings userSettings, available int) int {
 	return available
 }
 
-func printConfiguredJobs() {
+func currentJobs() int {
 	settings, err := readUserSettings()
 	if err != nil {
-		// Never print an empty count: make would interpret a bare -j as unlimited.
+		// Never return an empty count: make would interpret a bare -j as unlimited.
 		fmt.Fprintln(os.Stderr, "theosmake: invalid parallel settings; using 1 job:", err)
-		fmt.Println(1)
-		return
+		return 1
 	}
-	fmt.Println(configuredJobs(settings, runtime.NumCPU()))
+	return configuredJobs(settings, runtime.NumCPU())
+}
+
+func printConfiguredJobs() { fmt.Println(currentJobs()) }
+
+const buildJobsVariable = "THEOSMAKE_JOBS"
+
+// withBuildJobs hands the resolved job count to GNU Make, so the makefiles do
+// not start another helper for it. An inherited value may be stale.
+func withBuildJobs(environment []string) []string {
+	result := make([]string, 0, len(environment)+1)
+	for _, entry := range environment {
+		if name, _, _ := strings.Cut(entry, "="); !strings.EqualFold(name, buildJobsVariable) {
+			result = append(result, entry)
+		}
+	}
+	return append(result, buildJobsVariable+"="+strconv.Itoa(currentJobs()))
 }

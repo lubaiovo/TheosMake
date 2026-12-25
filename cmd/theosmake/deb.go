@@ -63,6 +63,36 @@ func controlFields(body []byte) (map[string]string, error) {
 	return fields, nil
 }
 
+// controlFieldValue mirrors grep -i "^Name:" control | cut -d' ' -f2- as used
+// by Theos, including how $(shell) joins several matching lines.
+func controlFieldValue(body []byte, name string) string {
+	var values []string
+	prefix := name + ":"
+	for _, line := range strings.Split(string(body), "\n") {
+		line = strings.TrimSuffix(line, "\r")
+		if len(line) < len(prefix) || !strings.EqualFold(line[:len(prefix)], prefix) {
+			continue
+		}
+		if _, value, ok := strings.Cut(line, " "); ok {
+			line = value
+		}
+		values = append(values, line)
+	}
+	return strings.Join(values, " ")
+}
+
+func printControlField(args []string) error {
+	if len(args) != 2 {
+		return errors.New("control-field expects a field name and a control file")
+	}
+	body, err := os.ReadFile(args[1])
+	if err != nil {
+		return err
+	}
+	fmt.Println(controlFieldValue(body, args[0]))
+	return nil
+}
+
 func packageMode(name string, info os.FileInfo, path string) int64 {
 	if info.IsDir() {
 		return 0755

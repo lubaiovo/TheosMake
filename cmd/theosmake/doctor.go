@@ -86,6 +86,8 @@ func doctor(args []string) (int, error) {
 		checks = append(checks, item)
 	}
 	checks = append(checks, map[string]any{"component": "NIC scheduling compatibility", "ok": true, "policy": "Only nic.exe / theosmake nic and their descendants use one allowed logical processor; compiler parallelism is unchanged"})
+	_, _, swiftErr := swiftPaths(root)
+	checks = append(checks, map[string]any{"component": "Swift toolchain (optional)", "ok": true, "installed": swiftErr == nil})
 	sdks, _ := filepath.Glob(filepath.Join(root, "theos", "sdks", "iPhoneOS*.sdk", "SDKSettings.plist"))
 	checks = append(checks, map[string]any{"component": "iOS SDK", "ok": len(sdks) > 0, "paths": sdks})
 	if len(sdks) == 0 {

@@ -23,7 +23,7 @@ func swiftPaths(root string) (string, string, error) {
 	}
 	executable := filepath.Join(base, "toolchain", "bin", "swiftc.exe")
 	if info, err := os.Stat(executable); err != nil || !info.Mode().IsRegular() {
-		return "", "", fmt.Errorf("Swift compiler is not installed: %s", executable)
+		return "", "", fmt.Errorf("Swift is an optional component and is not installed (%s); add it from TheosMake Manager", executable)
 	}
 	return executable, filepath.Join(base, "runtime", "bin"), nil
 }

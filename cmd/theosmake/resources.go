@@ -8,7 +8,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"time"
 
 	"howett.net/plist"
 )
@@ -42,22 +41,33 @@ func packageVersion(args []string) error {
 		return err
 	}
 	path := filepath.Join(dir, name+"-"+version)
-	var lock *os.File
-	for attempt := 0; attempt < 500; attempt++ {
-		var err error
-		lock, err = os.OpenFile(path+".lock", os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
-		if err == nil {
-			break
-		}
-		if !os.IsExist(err) {
-			return err
-		}
-		time.Sleep(10 * time.Millisecond)
+	absolute, err := filepath.Abs(path)
+	if err != nil {
+		return err
 	}
-	if lock == nil {
-		return errors.New("timed out waiting for package build-number lock")
+	// Windows releases a mutex when its owner dies, so an interrupted build
+	// cannot block later ones as a leftover lock file did.
+	locked, release, err := namedPathMutex("PackageVersion", absolute)
+	if err != nil {
+		return err
 	}
-	defer func() { lock.Close(); os.Remove(path + ".lock") }()
+	defer release()
+	var n int
+	var updateErr error
+	if err = locked(func() {
+		os.Remove(path + ".lock") // Left behind by versions before 0.2.3.
+		n, updateErr = nextBuildNumber(path)
+	}); err != nil {
+		return err
+	}
+	if updateErr != nil {
+		return updateErr
+	}
+	fmt.Println(n)
+	return nil
+}
+
+func nextBuildNumber(path string) (int, error) {
 	n := 0
 	if body, err := os.ReadFile(path); err == nil {
 		value := strings.TrimSpace(string(body))
@@ -67,16 +77,15 @@ func packageVersion(args []string) error {
 		value = strings.Split(strings.Split(value, "+")[0], "~")[0]
 		n, err = strconv.Atoi(value)
 		if err != nil {
-			return fmt.Errorf("invalid build number in %s", path)
+			return 0, fmt.Errorf("invalid build number in %s", path)
 		}
 	} else if !os.IsNotExist(err) {
-		return err
+		return 0, err
 	}
 	if err := os.WriteFile(path, []byte(strconv.Itoa(n+1)), 0644); err != nil {
-		return err
+		return 0, err
 	}
-	fmt.Println(n + 1)
-	return nil
+	return n + 1, nil
 }
 
 func optimizePlists(args []string) error {

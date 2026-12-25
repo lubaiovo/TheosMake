@@ -145,21 +145,22 @@ func compilerBuildEnvironment(environment []string) ([]string, error) {
 }
 
 func compilerExecutable(root, name, profile string) string {
+	// Driver mode, rather than a second copy of a 75-MiB executable, selects
+	// C++ for every profile; see compilerProfileArguments.
 	if profile == "standard" {
-		return filepath.Join(root, "toolchain", "windows", "iphone", "bin", name+".exe")
+		return filepath.Join(root, "toolchain", "windows", "iphone", "bin", "clang.exe")
 	}
-	// Both families are statically linked into the extension compiler. Driver
-	// mode, rather than a second copy of a 75-MiB executable, selects C++ mode.
+	// Both families are statically linked into the extension compiler.
 	return filepath.Join(root, "toolchains", "obfuscation", "bin", "clang.exe")
 }
 
 func compilerProfileArguments(root, name, profile string, args []string) []string {
 	result := append([]string(nil), args...)
-	if profile == "standard" {
-		return result
-	}
 	if name == "clang++" {
 		result = append([]string{"--driver-mode=g++"}, result...)
+	}
+	if profile == "standard" {
+		return result
 	}
 	// The optional compiler shares the exact standard SDK headers and linker.
 	// Moving clang.exe must not move its resource-directory discovery to an

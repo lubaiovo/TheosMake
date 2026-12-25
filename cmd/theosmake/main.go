@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-const version = "0.2.2-dev"
+const version = "0.2.3-dev"
 
 func main() {
 	code, err := dispatch(strings.TrimSuffix(strings.ToLower(filepath.Base(os.Args[0])), ".exe"), os.Args[1:])
@@ -98,6 +98,8 @@ func dispatch(name string, args []string) (int, error) {
 		return 0, packageVersion(args[1:])
 	case "optimize-plists":
 		return 0, optimizePlists(args[1:])
+	case "control-field":
+		return 0, printControlField(args[1:])
 	case "staging-size":
 		return 0, stagingSize(args[1:])
 	case "show-in-explorer":
@@ -327,6 +329,7 @@ func makeProject(args []string) (int, error) {
 	if err != nil {
 		return 2, err
 	}
+	environment = withBuildJobs(environment)
 	return run(filepath.Join(root, "libexec", "gnumake.exe"), args, environment)
 }
 

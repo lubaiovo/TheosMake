@@ -82,21 +82,46 @@ func verifyManifestFiles(root string, files []runtimeFile, workers int) []string
 	return issues
 }
 
+func readManifest(path string) (runtimeManifest, error) {
+	var manifest runtimeManifest
+	body, err := os.ReadFile(path)
+	if err != nil {
+		return manifest, err
+	}
+	if err = json.Unmarshal(body, &manifest); err != nil {
+		return manifest, err
+	}
+	if manifest.Schema != 1 || len(manifest.Files) == 0 {
+		return manifest, fmt.Errorf("invalid manifest %s", path)
+	}
+	return manifest, nil
+}
+
+// swiftComponentManifest lists the optional Swift toolchain, relative to its
+// own directory, because it is installed separately from the runtime.
+const swiftComponentManifest = "toolchains/swift/component.json"
+
 func verifyRuntime(args []string) (int, error) {
 	root, err := homeDir()
 	if err != nil {
 		return 1, err
 	}
-	body, err := os.ReadFile(filepath.Join(root, "runtime-manifest.json"))
+	manifest, err := readManifest(filepath.Join(root, "runtime-manifest.json"))
 	if err != nil {
 		return 1, fmt.Errorf("runtime manifest: %w", err)
 	}
-	var manifest runtimeManifest
-	if err = json.Unmarshal(body, &manifest); err != nil {
-		return 1, err
-	}
-	if manifest.Schema != 1 || len(manifest.Files) == 0 {
-		return 1, errors.New("invalid runtime manifest")
+	component, err := readManifest(filepath.Join(root, filepath.FromSlash(swiftComponentManifest)))
+	if err == nil {
+		for _, entry := range component.Files {
+			// Checked before the prefix, which would hide an absolute path.
+			if !filepath.IsLocal(filepath.FromSlash(entry.Path)) {
+				return 1, fmt.Errorf("unsafe manifest path %q", entry.Path)
+			}
+			entry.Path = "toolchains/swift/" + entry.Path
+			manifest.Files = append(manifest.Files, entry)
+		}
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return 1, fmt.Errorf("Swift component manifest: %w", err)
 	}
 	seen := map[string]bool{}
 	for _, entry := range manifest.Files {

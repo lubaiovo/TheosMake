@@ -104,6 +104,10 @@ func syncFiles(args []string) error {
 				return err
 			}
 		}
+		// Same rule as rsync's quick check: equal size and time means unchanged.
+		if old, err := os.Lstat(dest); err == nil && old.Mode().IsRegular() && old.Size() == info.Size() && old.ModTime().Equal(info.ModTime()) {
+			return nil
+		}
 		in, err := os.Open(source)
 		if err != nil {
 			return err
