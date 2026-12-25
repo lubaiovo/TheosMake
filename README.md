@@ -4,7 +4,7 @@
 
 面向通用 Theos 工程，支持 tweak、动态库、命令行工具和应用。兼容性通过独立示例和真实工程验证。
 
-[下载管理器](https://github.com/lubaiovo/TheosMake/releases/download/v0.3.0/TheosMake-Manager-0.3.0.exe) · [发行版本](https://github.com/lubaiovo/TheosMake/releases) · [编译器说明](native/obfuscation/README.md)
+[下载管理器](https://github.com/lubaiovo/TheosMake/releases/download/v0.3.1/TheosMake-Manager-0.3.1.exe) · [发行版本](https://github.com/lubaiovo/TheosMake/releases) · [编译器说明](native/obfuscation/README.md)
 
 ## 安装
 
@@ -14,7 +14,7 @@ Windows 10 / 11 x64，支持 Intel 和 AMD 处理器。
 2. 点击 **安装环境**。
 3. 新开 CMD 或 PowerShell，进入项目运行 `make`。
 
-管理器约 **7.6 MB**。环境与扩展从 GitHub 下载，安装后可在管理器中调整并行任务数、切换编译器、更新环境和管理器。
+管理器约 **7.7 MB**。环境与扩展从 GitHub 下载，安装后可在管理器中调整并行任务数、切换编译器、更新环境和管理器。
 
 也可以在 CMD 中一键安装：
 

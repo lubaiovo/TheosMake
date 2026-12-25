@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "manager": {
-    "version": "0.3.0",
-    "tag": "v0.3.0",
-    "asset": "TheosMake-Manager-0.3.0.exe",
-    "sha256": "57d273536db9b80ae289b35cb59e85e75a61185b0e2149e07770de711105ff47",
-    "bytes": 7937536
+    "version": "0.3.1",
+    "tag": "v0.3.1",
+    "asset": "TheosMake-Manager-0.3.1.exe",
+    "sha256": "b4be5fc51d393d079e5e036b416cb07d13c9aaa5d42ed8ae9606b5ebc79e6618",
+    "bytes": 8070144
   },
   "runtime": {
-    "version": "0.2.2",
-    "tag": "v0.2.2",
-    "asset": "TheosMake-Runtime-0.2.2.zip",
-    "sha256": "ab5337d5428a5d2e2df261779ce7ced940f120cc02f1ed8370a0e5f79e3417dc",
-    "bytes": 573525451,
-    "minimumManager": "0.3.0"
+    "version": "0.2.3",
+    "tag": "v0.2.3",
+    "asset": "TheosMake-Runtime-0.2.3.zip",
+    "sha256": "9f4ca4ae30e26a0e452cfbc6c6e6c938c624cb87f38131062a21d4990ea6fd3b",
+    "bytes": 306470994,
+    "minimumManager": "0.3.1"
   },
   "compilers": [
     {

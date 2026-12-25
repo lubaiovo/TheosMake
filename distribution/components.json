@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "swift": {
+    "version": "6.1.2",
+    "tag": "v0.2.3",
+    "asset": "TheosMake-Swift-6.1.2-win-x64.zip",
+    "sha256": "02f391ff9236fa1b48a83a66f4a3fdd8b932a5f37e8c7124990a6882b6e713f0",
+    "bytes": 234806691,
+    "minimumRuntime": "0.2.3"
+  }
+}
